@@ -346,6 +346,12 @@ function goHash() {
   const match = concepts.find((c) => c.id === id)
   const t = params.has('t') ? Number(params.get('t')) : (match?.spans[0][0] ?? 0)
   jump(Number.isFinite(t) ? t : 0)
+  const view = params.get('view')
+  if (view === 'lab' || view === 'guide') {
+    if (clock.playing) pause()
+    if (view === 'lab') workshop.open()
+    else panelMode('guide')
+  }
   if (match) {
     indexState.a = match.id
     indexState.b = match.id === 'measurement' ? 'phase' : 'measurement'
@@ -879,6 +885,7 @@ window.addEventListener('pagehide', (e) => {
   }
 })
 new ResizeObserver(() => paint(true)).observe(canvas)
+panelMode('story')
 if (location.hash) goHash()
 else if (saved >= 3 && saved < 959) {
   $('#resume').hidden = false
@@ -886,4 +893,3 @@ else if (saved >= 3 && saved < 959) {
     btn('resume', 'Resume saved position', 'Resume ' + time(saved)) +
     btn('restart', 'Start from beginning', 'Restart')
 }
-panelMode('story')
