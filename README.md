@@ -73,3 +73,7 @@ Print flat along build Z at 0.20 mm per layer. Ranking uses unrounded drops acro
 ## Chapter guide
 
 Open **Guide** (G) to pause at the current chapter. Enable **Pause for a check after each chapter** and continue watching for guided playback. The default film continues without stopping. A Quick check shortcut appears during the last beat of each chapter. Each question has feedback, a linked Explore experiment, a replay and a skip. Review all checks to revisit one or reset progress. Answers and the pause preference stay in browser storage when available. Add a record under the same chapter ID in `src/lesson/guide.ts` when extending the lesson.
+
+## Practical code
+
+In **Code**, open the practical example above the live source. Change the use case, phase error, source type, load position, shot budget or thickness allowance. The example pauses the film and keeps its inputs separate. The displayed functions are extracted directly from `src/math/applications.ts`. The optical leakage limit (1%) and sampling comparison limit (0.05 mm) are classroom exercises. Real instruments require uncertainty estimates and calibration.

@@ -14,6 +14,7 @@ import { indexer, indexState, results, syncIndex, type Tab } from './view/indexe
 import { derivation, codeView, explore, fillStats } from './view/inspector'
 import { $, btn, icon } from './view/common'
 import { checks, Guide } from './lesson/guide'
+import { choices, caseView, suggested, cases } from './view/cases'
 import { studyGuide } from './view/guide'
 import { shell } from './view/shell'
 
@@ -90,17 +91,19 @@ function refreshPanel(force = false) {
     const ch = chapterAt(clock.t)
     const end = chapters[ch + 1]?.start ?? 960
     panel.innerHTML =
-      mode === 'guide'
-        ? studyGuide(ch, guide, clock.t >= end - 0.05)
-        : mode === 'math'
-          ? derivation(frame)
-          : mode === 'code'
-            ? codeView(frame, source)
-            : mode === 'help'
-              ? help
-              : mode === 'index'
-                ? indexer(clock.t)
-                : explore(frame)
+      mode === 'case'
+        ? caseView()
+        : mode === 'guide'
+          ? studyGuide(ch, guide, clock.t >= end - 0.05)
+          : mode === 'math'
+            ? derivation(frame)
+            : mode === 'code'
+              ? codeView(frame, source)
+              : mode === 'help'
+                ? help
+                : mode === 'index'
+                  ? indexer(clock.t)
+                  : explore(frame)
     if (mode === 'explore') {
       if (guideTask === frame.i.beat.chapter)
         panel
@@ -268,7 +271,7 @@ function pause() {
 }
 function playFilm() {
   if (lab) leave()
-  if (mode === 'guide') panelMode('story')
+  if (mode === 'guide' || mode === 'case') panelMode('story')
   $('#resume').hidden = true
   if (clock.playing) return
   const end = chapters[chapterAt(clock.t) + 1]?.start
@@ -282,10 +285,12 @@ function panelMode(next: string) {
   mode = next
   aside.hidden = next === 'story'
   $('#workspace').classList.toggle('opened', !aside.hidden)
-  for (const k of ['story', 'math', 'code', 'index', 'explore', 'guide']) setStatus(k, k === next)
+  for (const k of ['story', 'math', 'code', 'index', 'explore', 'guide'])
+    setStatus(k, k === next || (k === 'code' && next === 'case'))
   $('aside h2').textContent =
     (
       {
+        case: 'Practical examples',
         guide: 'Learning guide',
         index: 'Index',
         help: 'Shortcuts',
@@ -538,6 +543,21 @@ function action(d: string) {
     return
   }
   switch (d) {
+    case 'case':
+      choices.name = suggested(source || frame.i.beat.code)
+      if (clock.playing) pause()
+      panelMode('case')
+      break
+    case 'case-seed':
+      choices.seed = (choices.seed + 1) >>> 0
+      refreshPanel(true)
+      panel.querySelector<HTMLElement>('[data-do="case-seed"]')?.focus({ preventScroll: true })
+      break
+    case 'case-film':
+      panelMode('story')
+      jump(cases[choices.name].at, true)
+      playFilm()
+      break
     case 'guide':
       if (mode === 'guide') {
         panelMode(lab ? 'explore' : 'story')
@@ -716,6 +736,16 @@ document.addEventListener('input', (event) => {
 })
 document.addEventListener('change', (event) => {
   const el = event.target as HTMLInputElement | HTMLSelectElement
+  if (el.id === 'case-select' || el.dataset.param) {
+    if (el.id === 'case-select') choices.name = el.value as typeof choices.name
+    else Object.assign(choices, { [el.dataset.param!]: Number(el.value) })
+    refreshPanel(true)
+    panel
+      .querySelector<HTMLElement>(el.id ? '#case-select' : '[data-param="' + el.dataset.param + '"]')
+      ?.focus({ preventScroll: true })
+    $('#notice').textContent = $('.case-output').textContent
+    return
+  }
   if (el.id === 'auto-check') {
     guide.auto = (el as HTMLInputElement).checked
     guide.save()
