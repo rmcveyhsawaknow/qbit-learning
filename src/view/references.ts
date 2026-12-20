@@ -1,3 +1,4 @@
+import optical from '../lab/job.ts?raw'
 import applications from '../math/applications.ts?raw'
 import beam from '../math/beam.ts?raw'
 import quantum from '../math/quantum.ts?raw'
@@ -7,6 +8,7 @@ import { escape } from './common'
 export const sources: Record<string, { name: string; body: string }> = {}
 for (const [file, src] of Object.entries({
   'math/beam': beam,
+  'lab/job': optical,
   'math/applications': applications,
   'math/quantum': quantum,
   'math/solver': solver,
