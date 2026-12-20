@@ -1,0 +1,44 @@
+import { chromium } from '@playwright/test'
+import { existsSync, readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const browser = await chromium.launch({
+  executablePath:
+    process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
+  args: ['--enable-unsafe-swiftshader'],
+})
+try {
+  const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, offline: true })
+  const issues = []
+  p.on('pageerror', (e) => issues.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') issues.push(m.text())
+  })
+  p.on('request', (r) => {
+    if (r.url().startsWith('http')) issues.push('Network request: ' + r.url())
+  })
+  // Test the exact HTML payload without a server or access to the filesystem from Chrome.
+  await p.setContent(readFileSync(new URL('../offline/from-qubit-to-part.html', import.meta.url), 'utf8'), {
+    timeout: 90000,
+  })
+  await p.waitForSelector('#stage.webgl')
+  await p.evaluate(() => document.fonts.ready)
+  await p.screenshot({ path: 'offline/opening.png' })
+  await p.getByRole('button', { name: 'Play', exact: true }).click()
+  await p.waitForTimeout(500)
+  await p.getByRole('button', { name: 'Pause', exact: true }).click()
+  const timeline = p.locator('#timeline')
+  assert(Number(await timeline.inputValue()) > 0)
+  for (const s of [330, 410, 730, 780, 910, 960]) {
+    await timeline.fill(String(s))
+    await timeline.blur()
+    await p.evaluate(() => document.fonts.ready)
+    assert((await p.locator('#labels').innerText()).length > 0)
+    if (s === 410) assert(await p.locator('#labels .katex').count())
+    if ([730, 960].includes(s)) await p.screenshot({ path: 'offline/frame-' + s + '.png' })
+  }
+  assert.match(await p.locator('#labels').innerText(), /31 layers/)
+  assert.deepEqual(issues, [])
+  console.log('Offline HTML rendered with WebGL2, fonts and math. No network requests or browser errors.')
+} finally {
+  await browser.close()
+}

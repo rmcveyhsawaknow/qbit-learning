@@ -1,0 +1,453 @@
+WEBVTT
+
+puzzle-0
+00:00:00.000 --> 00:00:08.000
+This switch can be off or on. Flip it, and you know what the little window will say.
+
+puzzle-8
+00:00:08.000 --> 00:00:14.000
+Now watch two runs of this quantum experiment. Both look like a coin toss.
+
+puzzle-14
+00:00:14.000 --> 00:00:20.000
+I’m going to give each one exactly the same final move.
+
+puzzle-20
+00:00:20.000 --> 00:00:25.000
+Watch the first. Now predict the second.
+
+puzzle-25
+00:00:25.000 --> 00:00:34.000
+One always lands on zero. The other always lands on one. What did the first count miss?
+
+puzzle-34
+00:00:34.000 --> 00:00:42.000
+That hidden difference will help us design a little arm. Can it carry a sensor above this line?
+
+puzzle-42
+00:00:42.000 --> 00:00:45.000
+Let’s start with the switch.
+
+bit-45
+00:00:45.000 --> 00:00:52.000
+Zero means off. One means on. That one little choice is a bit.
+
+bit-52
+00:00:52.000 --> 00:00:59.000
+Call off false and on true. These are the two Boolean values.
+
+bit-59
+00:00:59.000 --> 00:01:06.000
+What if we ask for the opposite? The operation called NOT flips the light.
+
+bit-66
+00:01:06.000 --> 00:01:13.000
+Do it twice and we’re back where we started. We can undo this move.
+
+bit-73
+00:01:13.000 --> 00:01:20.000
+Give the first switch a friend. This little store, called a register, now holds two bits.
+
+bit-80
+00:01:20.000 --> 00:01:30.000
+Count the patterns. Zero zero, zero one, one zero, one one. Just one is stored at a time.
+
+bit-90
+00:01:30.000 --> 00:01:40.000
+Cover a switch set by a coin toss. We might be unsure, but it already has a value.
+
+qubit-100
+00:01:40.000 --> 00:01:48.000
+Lift zero to the top and put one at the bottom. Keep those two possible answers.
+
+qubit-108
+00:01:48.000 --> 00:01:56.000
+We’re going to prepare a quantum bit, or qubit. Start at the top every time.
+
+qubit-116
+00:01:56.000 --> 00:02:05.000
+Turn this arrow sideways. Its direction describes the state, the recipe for predicting what a test will say.
+
+qubit-125
+00:02:05.000 --> 00:02:13.000
+This map of one qubit is the Bloch sphere. Nothing is physically spinning inside it.
+
+qubit-133
+00:02:13.000 --> 00:02:22.000
+Which answer will we see? Measure once. The state jumps to the pole for the answer we got.
+
+qubit-142
+00:02:22.000 --> 00:02:31.000
+One way to build a qubit uses a cold superconducting circuit. We choose two of its energy levels.
+
+qubit-151
+00:02:31.000 --> 00:02:40.000
+A microwave pulse changes the state. A separate readout signal helps tell the two levels apart.
+
+ket-160
+00:02:40.000 --> 00:02:49.000
+Put a bar and a pointed bracket around the zero. Read this as ket zero. It names a state.
+
+ket-169
+00:02:49.000 --> 00:02:57.000
+Write it as a column. One in the top slot, zero below. Ket one reverses the slots.
+
+ket-177
+00:02:57.000 --> 00:03:05.000
+Together these two columns are a basis, our reference directions. We call this choice the Z basis.
+
+ket-185
+00:03:05.000 --> 00:03:14.000
+Ket psi names our state. Multiply the first column by alpha, the second by beta, and add.
+
+ket-194
+00:03:14.000 --> 00:03:23.000
+Those two weights are amplitudes. A coherent combination with both present is a superposition in this basis.
+
+ket-203
+00:03:23.000 --> 00:03:31.000
+How likely is zero? Square the length of alpha. This is the Born rule. Theta measures the turn from north.
+
+ket-211
+00:03:31.000 --> 00:03:38.000
+At sixty degrees, alpha is half the square root of three. Squaring gives three quarters.
+
+ket-218
+00:03:38.000 --> 00:03:45.000
+Beta squared supplies the last quarter. The probabilities total one. That’s normalization.
+
+hidden-225
+00:03:45.000 --> 00:03:53.000
+Try three recipes. First, let a hidden fair coin pick the starting pole for each copy.
+
+hidden-233
+00:03:53.000 --> 00:04:02.000
+Next, prepare a sideways arrow pointing right. Then try one pointing the other way.
+
+hidden-242
+00:04:02.000 --> 00:04:10.000
+We call the two pure states plus and minus. Measure fresh copies from each recipe in Z.
+
+hidden-250
+00:04:10.000 --> 00:04:18.000
+The counts wander around half. They can’t tell the three recipes apart.
+
+hidden-258
+00:04:18.000 --> 00:04:27.000
+The random mixture averages to the center. The other two arrows reach the surface. What keeps them distinct?
+
+hidden-267
+00:04:27.000 --> 00:04:36.000
+Zoom in on the weights. A complex number is an arrow with a real and an imaginary coordinate.
+
+hidden-276
+00:04:36.000 --> 00:04:45.000
+Turn the second weight. Its angle relative to the first is the phase, called phi. The lengths stay put.
+
+hidden-285
+00:04:45.000 --> 00:04:54.000
+Half a turn changes a plus to a minus. Turning both together changes only the global phase, invisible to measurement.
+
+hidden-294
+00:04:54.000 --> 00:05:00.000
+To see a relative turn, we need the two arrows to meet.
+
+interference-300
+00:05:00.000 --> 00:05:08.000
+Start from zero. The box marked H is a Hadamard gate. It splits the weight equally.
+
+interference-308
+00:05:08.000 --> 00:05:15.000
+The phase gate, P, turns just the second amplitude. Freeze before the last H.
+
+interference-315
+00:05:15.000 --> 00:05:20.000
+In Z we still expect half of each.
+
+interference-320
+00:05:20.000 --> 00:05:28.000
+Now let H bring two little arrows together for each answer. Follow the first path, then the second.
+
+interference-328
+00:05:28.000 --> 00:05:37.000
+For zero we add. For one we reverse the second arrow and add. That’s subtraction.
+
+interference-337
+00:05:37.000 --> 00:05:45.000
+Measure each sum from tail to tip. Square that length. Together they give our two probabilities.
+
+interference-345
+00:05:45.000 --> 00:05:55.000
+At zero phase the top arrows join perfectly. Constructive interference. Below, destructive interference cancels them.
+
+interference-355
+00:05:55.000 --> 00:06:05.000
+Turn through a quarter circle. The sums are equally long. At half a turn the winning answer swaps.
+
+interference-365
+00:06:05.000 --> 00:06:14.000
+There’s our puzzle. Plus lands on zero. Minus lands on one. The first count missed the relative sign.
+
+interference-374
+00:06:14.000 --> 00:06:22.000
+Now measure in Z halfway through and discard the answer. This destroys the fixed phase relation, or coherence.
+
+interference-382
+00:06:22.000 --> 00:06:30.000
+The two paths no longer combine. Half and half returns, whatever turn we choose.
+
+matrix-390
+00:06:30.000 --> 00:06:39.000
+A gate is a rule for changing the column. Lay out the Hadamard rule as a square table, a matrix.
+
+matrix-399
+00:06:39.000 --> 00:06:48.000
+Multiply across the first row and down the column. Add the products. Do that again for the second row.
+
+matrix-408
+00:06:48.000 --> 00:06:56.000
+Starting with zero, each row gives one divided by the square root of two. We made plus.
+
+matrix-416
+00:06:56.000 --> 00:07:05.000
+Here’s the TypeScript doing that work. Each pair stores the real and imaginary parts of a number.
+
+matrix-425
+00:07:05.000 --> 00:07:13.000
+Apply H again. The first sum makes one. The second cancels. Watch the arrow return north.
+
+matrix-433
+00:07:13.000 --> 00:07:21.000
+Ideal gates are reversible. H undoes itself. An ordinary measurement generally can’t be undone.
+
+matrix-441
+00:07:21.000 --> 00:07:28.000
+H before readout tests the X basis. Plus, a superposition in Z, is definite in X.
+
+matrix-448
+00:07:28.000 --> 00:07:35.000
+Each fresh try is a shot. A finite count can differ from the exact odds.
+
+pair-455
+00:07:35.000 --> 00:07:43.000
+Add a second qubit. Read the first on the left. Four possible strings now need four amplitudes.
+
+pair-463
+00:07:43.000 --> 00:07:52.000
+Apply H to the first. A controlled NOT flips the second only on the branch with first bit one.
+
+pair-472
+00:07:52.000 --> 00:08:01.000
+We’ve made a Bell pair. Neither qubit has a pure arrow of its own. Their joint state is entangled.
+
+pair-481
+00:08:01.000 --> 00:08:10.000
+In Z they match, just like two copies of one random bit. How could we tell them apart?
+
+pair-490
+00:08:10.000 --> 00:08:19.000
+Try X on both. The Bell pair still matches. The classical pair now gives all four strings equally.
+
+pair-499
+00:08:19.000 --> 00:08:25.000
+Amplitudes double with each qubit. One full shot still gives just one string.
+
+brief-505
+00:08:25.000 --> 00:08:33.000
+Back to one qubit soon. First, meet the problem. Hold the printed arm still at the left.
+
+brief-513
+00:08:33.000 --> 00:08:42.000
+The free span is a hundred millimeters long, twenty wide and five thick. We model only this solid rectangle.
+
+brief-522
+00:08:42.000 --> 00:08:52.000
+Lower a steady force of two and a half newtons at its tip. Watch the gap from the unloaded outline.
+
+brief-532
+00:08:52.000 --> 00:09:02.000
+The tip drops two millimeters. The drawing exaggerates the motion. The allowed drop is just one point two.
+
+brief-542
+00:09:02.000 --> 00:09:11.000
+Print flat, building upward. Each layer adds a fifth of a millimeter. We have twenty five layers.
+
+brief-551
+00:09:11.000 --> 00:09:20.000
+Would five more do it? At six millimeters thick it looks promising. But how accurate is the print?
+
+thickness-560
+00:09:20.000 --> 00:09:29.000
+Look through a cut. The upper skin stretches in tension. The lower skin squeezes in compression.
+
+thickness-569
+00:09:29.000 --> 00:09:38.000
+Between them is the neutral axis. Here bending stress is zero. Stress is force per area.
+
+thickness-578
+00:09:38.000 --> 00:09:47.000
+A megapascal means one newton per square millimeter. The largest magnitude is three at the fixed end.
+
+thickness-587
+00:09:47.000 --> 00:09:56.000
+Increasing width adds more material side by side. Our resistance to bending grows in direct proportion.
+
+thickness-596
+00:09:56.000 --> 00:10:06.000
+Now thicken it instead. More material also sits farther from the middle. Thickness enters three times as a factor.
+
+thickness-606
+00:10:06.000 --> 00:10:16.000
+We call this geometry factor I, the second moment of area. For stiffness, multiply by Young’s modulus E, here two thousand megapascals.
+
+thickness-616
+00:10:16.000 --> 00:10:26.000
+Keep the section fixed. Move the force toward the clamp. A shorter lever makes a smaller bend.
+
+thickness-626
+00:10:26.000 --> 00:10:35.000
+Follow the ruler. Halfway in, the very tip drops just five eighths of a millimeter.
+
+fem-635
+00:10:35.000 --> 00:10:44.000
+We use the Euler Bernoulli model for small bends. Divide the arm into eight short beams. This is the finite element method.
+
+fem-644
+00:10:44.000 --> 00:10:54.000
+Each junction has two values. Drop, called w, and slope, called theta, the change in drop per length. Nine junctions, eighteen numbers.
+
+fem-654
+00:10:54.000 --> 00:11:04.000
+One element connects four numbers. Its length is little L. Each row tells how moving the ends creates a force or a turning moment.
+
+fem-664
+00:11:04.000 --> 00:11:14.000
+Add neighboring contributions where they meet. The stiffness matrix K times the motion column u gives the loads f.
+
+fem-674
+00:11:14.000 --> 00:11:24.000
+Fix both root values to zero. Solve the sixteen remaining equations directly. The smooth line connects the solved nodes.
+
+fem-684
+00:11:24.000 --> 00:11:33.000
+Now take a second route. Eliminate fourteen interior values by solving smaller systems. That already costs classical work.
+
+fem-693
+00:11:33.000 --> 00:11:43.000
+Our two unknowns are how far the tip drops and how steeply it tilts. The qubit will help represent their ratio.
+
+fem-703
+00:11:43.000 --> 00:11:50.000
+We still have to recover the size in millimeters. Multiply slope by span to give both entries length units.
+
+solver-710
+00:11:50.000 --> 00:12:00.000
+A rotation around the Y axis sets our trial arrow. Its angle, gamma, picks a ratio between two real weights.
+
+solver-720
+00:12:00.000 --> 00:12:10.000
+Try two over root thirteen and three over root thirteen. Then reverse just the second weight. Z sees identical squares.
+
+solver-730
+00:12:10.000 --> 00:12:17.000
+Watch the two paths meet. Have you seen this move before?
+
+solver-737
+00:12:17.000 --> 00:12:24.000
+Equal paths. One sum wins, one disappears. Here’s our opening experiment again.
+
+solver-744
+00:12:24.000 --> 00:12:34.000
+The same Hadamard! Zero gets twenty five chances in twenty six, or just one for the opposite sign. The negative tilt misses our force.
+
+solver-754
+00:12:34.000 --> 00:12:44.000
+Subtract the one odds from the zero odds in each basis, using fresh copies. Those averages locate our arrow because both weights are real.
+
+solver-764
+00:12:44.000 --> 00:12:53.000
+Multiply its direction by stiffness on a classical computer. How far does the resulting force miss the direction we need?
+
+solver-773
+00:12:53.000 --> 00:13:04.000
+Try a hundred and twenty eight angles. Narrow the most promising interval using the golden ratio. Watch the best mismatch fall.
+
+solver-784
+00:13:04.000 --> 00:13:15.000
+Scale the best direction to match the load. Two and three millimeters. Flip both signs and the scale flips too, leaving the shape unchanged.
+
+check-795
+00:13:15.000 --> 00:13:25.000
+Lay the reconstructed curve on the direct one. They coincide. This is a simulated variational quantum linear solver, or V Q L S.
+
+check-805
+00:13:25.000 --> 00:13:33.000
+A conventional computer runs both the simulated circuit and the beam. The direct classical solve is the practical choice here.
+
+check-813
+00:13:33.000 --> 00:13:43.000
+Change thickness alone. The size changes, but the ratio holds. Now put the original thickness back.
+
+check-823
+00:13:43.000 --> 00:13:52.000
+Move the force halfway in. The ratio changes too. Both routes still find the same tip.
+
+check-832
+00:13:52.000 --> 00:14:02.000
+What would counting cost? Sample just the final readout after the ideal fit. Each dot repeats it with a different seed.
+
+check-842
+00:14:02.000 --> 00:14:12.000
+More shots usually tighten the cloud, though an individual estimate can get worse. Sensitive equations magnify small errors.
+
+check-852
+00:14:12.000 --> 00:14:22.000
+Hardware needs repeated preparations and measurements. Noise adds error. Reducing the problem and rebuilding the answer still take work.
+
+check-862
+00:14:22.000 --> 00:14:30.000
+We’ve demonstrated a small objective, with no evidence of speedup. Let’s choose a print.
+
+decision-870
+00:14:30.000 --> 00:14:39.000
+Restore the tip load. Feed melted filament in tracks, layer by layer. This process is called fused filament fabrication.
+
+decision-879
+00:14:39.000 --> 00:14:48.000
+Compare twenty through thirty five layers classically. More mass buys less drop. Twenty nine still misses the line.
+
+decision-888
+00:14:48.000 --> 00:14:57.000
+Thirty layers, six millimeters, fifteen grams. The predicted drop is about one point one six. That passes.
+
+decision-897
+00:14:57.000 --> 00:15:06.000
+But suppose we print a tenth of a millimeter thin. Now the drop is one point two two. Too far.
+
+decision-906
+00:15:06.000 --> 00:15:15.000
+One extra layer. Even at six point one millimeters we predict one point one zero. Thirty one passes both checks.
+
+decision-915
+00:15:15.000 --> 00:15:25.000
+That’s one scenario. Bead direction, layer bonding, infill, creep, temperature, material variation and fixture flex all matter.
+
+decision-925
+00:15:25.000 --> 00:15:35.000
+Print a test coupon the same way, in the same orientation. Measure its dimensions. Apply a known force and check the drop.
+
+recap-935
+00:15:35.000 --> 00:15:39.000
+A switch gives a definite answer.
+
+recap-939
+00:15:39.000 --> 00:15:45.000
+Matching counts can hide a phase. Adding arrows reveals it.
+
+recap-945
+00:15:45.000 --> 00:15:52.000
+The same gate recovered the relative sign for the tip. Classical work restored the scale.
+
+recap-952
+00:15:52.000 --> 00:16:00.000
+Choose thirty one layers for this model. Before relying on the part, test the print.
