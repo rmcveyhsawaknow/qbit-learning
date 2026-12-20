@@ -24,7 +24,7 @@ try {
   await p.evaluate(() => document.fonts.ready)
   await p.screenshot({ path: 'offline/opening.png' })
   await p.getByRole('button', { name: 'Play', exact: true }).click()
-  await p.waitForTimeout(500)
+  await p.waitForFunction(() => document.querySelector('#narration').currentTime > 0.15)
   await p.getByRole('button', { name: 'Pause', exact: true }).click()
   const timeline = p.locator('#timeline')
   assert(Number(await timeline.inputValue()) > 0)

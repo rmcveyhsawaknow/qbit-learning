@@ -15,7 +15,8 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
+    command:
+      'npm run build -- --outDir .cache/e2e && npm run preview -- --outDir .cache/e2e --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: false,
     timeout: 90000,

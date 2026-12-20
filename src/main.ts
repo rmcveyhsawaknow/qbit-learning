@@ -5,7 +5,7 @@ import { Clock, clamp, time } from './lesson/clock'
 import { atTime, chapters, chapterAt } from './lesson/script'
 import { concepts, findConcept } from './lesson/manifest'
 import { authored, armScenes, flip, pi, snapshot, samples, type Inputs } from './lesson/state'
-import { Narrator } from './lesson/voice'
+import { Soundtrack } from './lesson/sound'
 import { base, density, type Arm } from './math/beam'
 import { Stage } from './view/stage'
 import { quantumView } from './view/quantum'
@@ -43,7 +43,7 @@ let saved = 0
 try {
   saved = Number(localStorage.getItem(resumeKey)) || 0
 } catch {}
-const voice = new Narrator(() => {
+const voice = new Soundtrack(() => {
   if (voice.status(clock.rate)) cc = true
   state = ''
   paint()
@@ -134,6 +134,7 @@ function paint(force = false) {
     $('#sound-status').textContent = voice.status(clock.rate)
     setStatus('cc', cc)
     setStatus('voice', voice.enabled)
+    $<HTMLSelectElement>('#voice-choice').value = voice.selected
     $('[data-do="voice"]').innerHTML = icon(voice.enabled ? 'Volume2' : 'VolumeX')
     $('#finish').innerHTML =
       t === 960
@@ -234,6 +235,7 @@ function playFilm() {
   if (lab) leave()
   $('#resume').hidden = true
   if (clock.playing) return
+  voice.reset()
   clock.play()
   paint(true)
   raf = requestAnimationFrame(loop)
@@ -494,7 +496,6 @@ function action(d: string) {
       break
     case 'voice':
       voice.enabled = !voice.enabled
-      voice.reset()
       if (voice.status(clock.rate)) cc = true
       paint(true)
       break
@@ -631,6 +632,10 @@ document.addEventListener('change', (event) => {
     if (voice.status(clock.rate)) cc = true
     $('.speed span').textContent = el.value + '×'
     paint(true)
+  } else if (el.id === 'voice-choice') {
+    voice.choose(el.value as typeof voice.selected)
+    if (!voice.enabled || voice.status(clock.rate)) cc = true
+    paint(true)
   } else if (el.id === 'source') {
     source = el.value
     refreshPanel(true)
@@ -717,7 +722,10 @@ document.addEventListener('fullscreenchange', () => {
 window.addEventListener('popstate', goHash)
 window.addEventListener('pagehide', (e) => {
   voice.cancel()
-  if (!e.persisted) stage.dispose()
+  if (!e.persisted) {
+    stage.dispose()
+    voice.dispose()
+  }
 })
 new ResizeObserver(() => paint(true)).observe(canvas)
 if (location.hash) goHash()
