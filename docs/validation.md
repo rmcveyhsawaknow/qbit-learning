@@ -40,8 +40,14 @@ The optimizer uses two genuine simulated settings per trial. The reported 370 ba
 
 ## Browser checks
 
-The six Playwright scenarios in `browser/film.spec.ts` passed in Chromium with software WebGL2. A controlled clock reached all 113 cues after one Play gesture. Re-seeking reproduced the checked instrument, label, caption and canvas attributes at 02:15, 05:30, 12:20, 13:00, 14:03, 15:10 and 16:00. The automated frame comparisons use state and markup. Selected frames were also inspected visually. Normal wall-clock playback was spot-checked.
+The original six Playwright scenarios in `browser/film.spec.ts` passed in Chromium with software WebGL2. A controlled clock reached all 113 cues after one Play gesture. Re-seeking reproduced the checked instrument, label, caption and canvas attributes at 02:15, 05:30, 12:20, 13:00, 14:03, 15:10 and 16:00. The automated frame comparisons use state and markup. Selected frames were also inspected visually. Normal wall-clock playback was spot-checked.
 
 Coverage included history and a restored concept fragment, both overlap jumps, speed and keyboard controls, state restoration after Explore, sampling, comparison, JSON download, reduced motion, high contrast, phone size, WebGL context loss and recovery, and the 2D fallback. Run `node browser/navigation.mjs` with the dev server on port 5173 for the additional keyboard focus, transcript, sign, resume, fullscreen and restart checks.
 
 The standalone edition was tested with the network offline by loading the generated HTML in memory. Managed Chromium blocked direct file navigation and had no local English speech voice. Speech dispatch, cancellation, late voice arrival and overrun handling were tested using a speech test double. No claim is made about audio quality, physical mobile devices or physical quantum hardware.
+
+## Learning and lab checks
+
+The extended suite checks the recorded track, the guide, four live examples, and complete lab jobs on desktop and phone layouts. It verifies feedback after a wrong part, calibration offset and correction, missing-basis diagnostics, two signed probabilities and a downloaded JSON report. The 12:20 cue deliberately returns to the first phase experiment. Code follows that cue and can also load the sensor-arm audit into the assembled lab.
+
+The WebKit touch check uses the iPhone 13 profile at a reduced pixel ratio. It requires decoded media with an advancing time after Play and after seeking. It then answers a quick check, fits six modules, corrects the retarder, runs a 31-layer job and verifies the thin-case drop. This does not exercise the Safari app or the speakers on physical iPhone hardware.

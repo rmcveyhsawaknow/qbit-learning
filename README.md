@@ -36,6 +36,8 @@ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock
 
 Playwright rebuilds and starts a private preview on port 4173, then stops it. Leave that port free for tests. The preview ignores stale Vite lock records left by terminated test workers. Strict port selection prevents collisions with a running server. It uses `CHROMIUM_PATH`, system Chromium at `/usr/bin/chromium`, or Playwright's Chromium. If needed, install the latter once with `npx playwright install chromium`. The tests include a controlled-clock traversal, real-time transport, WebGL2 and context recovery, phone layouts and forced 2D fallback. A speech test double checks cancellation and timing separately from speech quality.
 
+For an optional second browser check, install Playwright WebKit with its host dependencies (for example, `npx playwright install --with-deps webkit` on supported Linux systems). Start the dev server on port 5173, then run `node browser/webkit.mjs`. It uses an emulated iPhone viewport and touch controls. Run browser suites separately on limited CPU resources.
+
 See [Validation notes](docs/validation.md) for the 972-case parameter sweep, reference equations and the independent sign check.
 
 ## Reproduce the engineering decision
@@ -77,3 +79,9 @@ Open **Guide** (G) to pause at the current chapter. Enable **Pause for a check a
 ## Practical code
 
 In **Code**, open the practical example above the live source. Change the use case, phase error, source type, load position, shot budget or thickness allowance. The example pauses the film and keeps its inputs separate. The displayed functions are extracted directly from `src/math/applications.ts`. The optical leakage limit (1%) and sampling comparison limit (0.05 mm) are classroom exercises. Real instruments require uncertainty estimates and calibration.
+
+## Capstone
+
+Open **Lab** (L) from the header, the end of the film, or a Code example. Assemble a simulated optical processor, calibrate it with three reference settings, then run a phase or sensor-arm job. Compare Z with X, reverse the tilt and check a printable design. The JSON report records the components, seed, settings, ideal and sampled results. The lab is an ideal one-qubit teaching instrument with specialist optical components. It does not control hardware. See [Photon lab instructions and reproducible examples](docs/photon-lab.md).
+
+For a Codex environment with HTTP preview port 3000 enabled, run `npm ci`, then `npm run build`, then `python3 -m http.server 3000 --bind 0.0.0.0 --directory dist`. Follow the environment's authenticated preview link. Only the build directory is served. Rebuild and refresh after changing source.

@@ -14,7 +14,7 @@ export const shell = `
  <nav class="depth" aria-label="Lesson depth">
  ${btn('story', 'Story', icon('BookOpen') + 'Story', 'aria-pressed="true"')}${btn('math', 'Math', icon('Sigma') + 'Math')}${btn('code', 'Code', icon('CodeXml') + 'Code')}
   ${btn('guide', 'Guide', icon('GraduationCap') + 'Guide')}</nav>
- <div class="tools">${btn('explore', 'Explore', icon('Compass') + '<span>Explore</span>')}<i></i>${btn('index', 'Index', icon('List') + '<span>Index</span>')}</div>
+ <div class="tools">${btn('workshop', 'Photon lab', icon('FlaskConical') + '<span>Lab</span>')}${btn('explore', 'Explore', icon('Compass') + '<span>Explore</span>')}<i></i>${btn('index', 'Index', icon('List') + '<span>Index</span>')}</div>
 </header>
 <div id="workspace">
  <main>

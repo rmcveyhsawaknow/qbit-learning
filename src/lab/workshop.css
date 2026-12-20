@@ -1,0 +1,442 @@
+#workshop {
+  width: min(1160px, 96vw);
+  max-width: 100%;
+  max-height: 94dvh;
+  border: 1px solid #334566;
+  border-radius: 22px;
+  padding: 0;
+  color: #f4f6ff;
+  background: #0e1629;
+  box-shadow: 0 22px 110px #0008;
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #44537a transparent;
+}
+#workshop::backdrop {
+  background: #040816eb;
+}
+.lab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #0e1629f7;
+  backdrop-filter: blur(10px);
+  padding: 19px 30px 14px;
+}
+.lab-head h2 {
+  font-size: 27px;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+}
+.lab-head small,
+.lab-kicker {
+  color: var(--lav);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lab-head > div:last-child,
+.lab-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.lab-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #0a1120;
+  border-block: 1px solid var(--line);
+}
+.lab-flow button {
+  min-height: 55px;
+  border-radius: 0;
+  color: #bdcae2;
+  font-size: 15px;
+}
+.lab-flow b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 13px var(--mono);
+  color: inherit;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #96a5c854;
+}
+.lab-flow [aria-current] {
+  color: #dccfff;
+  box-shadow: inset 0 -2px var(--lav);
+  background: #252441;
+}
+.lab-flow [aria-current] b {
+  background: var(--lav);
+  color: #101729;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+}
+.lab-visual,
+.lab-instruction {
+  min-width: 0;
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+.lab-instruction {
+  border-left: 1px solid var(--line);
+  outline: none;
+}
+.lab-visual {
+  background: radial-gradient(ellipse at 40% 35%, #1a3150, #0c1426 72%);
+  padding: 28px 26px;
+}
+.lab-visual .optics {
+  width: 100%;
+  display: block;
+  margin: 0 auto 20px;
+}
+#workshop h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  font-weight: 580;
+  line-height: 1.26;
+  margin: 10px 0;
+}
+#lab-body p {
+  color: #cbd5e9;
+  margin: 12px 0;
+  line-height: 1.58;
+}
+#lab-body .hint,
+#lab-body small {
+  font-size: 13px;
+  color: #abb9d5;
+}
+#lab-body details {
+  margin-top: 19px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+#lab-body summary {
+  cursor: pointer;
+  color: #cbc1ff;
+}
+#lab-body details p {
+  font-size: 14px;
+}
+#lab-body pre {
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+#workshop .station-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.station-list button,
+.part-option,
+.run-check,
+.lab-actions button:not(.advance) {
+  background: #152139;
+  border: 1px solid #364865;
+  min-height: 47px;
+}
+.station-list button {
+  font-size: 14px;
+  justify-content: start;
+  gap: 7px;
+}
+.station-list b,
+.part-option b {
+  color: #b4bfda;
+  font: 13px var(--mono);
+}
+.station-list strong {
+  margin-left: auto;
+  color: #5de3d1;
+}
+#workshop button[aria-pressed='true'] {
+  border-color: #a48bfa;
+  background: #332e59;
+  color: white;
+}
+#workshop .part-option {
+  text-align: left;
+  display: flex;
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  white-space: normal;
+  justify-content: start;
+  line-height: 1.45;
+}
+.part-option b {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #c7b7ff;
+  border: 1px solid #364566;
+  border-radius: 8px;
+}
+#workshop .part-option:hover,
+#workshop .run-check:hover {
+  background: #283c5f;
+  border-color: var(--lav);
+}
+#workshop .advance {
+  background: #baa7ff;
+  color: #10142a;
+  font-weight: 620;
+  min-height: 46px;
+  width: 100%;
+  margin-top: 14px;
+}
+#workshop .advance:hover {
+  background: #d6caff;
+}
+.lab-actions {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.lab-actions button {
+  flex: 1;
+}
+#workshop .lab-actions .advance {
+  margin-top: 0;
+  width: auto;
+}
+.lab-note {
+  padding: 13px 16px;
+  border: 1px solid #70ded536;
+  background: #152e39;
+  border-radius: 11px;
+  margin-top: 12px;
+}
+.lab-note strong {
+  color: #86f0d9;
+}
+.lab-note.attention {
+  background: #372931;
+  border-color: #ffaf6f3b;
+}
+.lab-note.attention strong {
+  color: #ffd295;
+}
+#lab-body .lab-note p {
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+#lab-body label {
+  font-size: 13px;
+  display: block;
+  color: #abb9d3;
+  margin: 9px 0;
+}
+#lab-body select {
+  width: 100%;
+  min-height: 42px;
+  display: block;
+  color: white;
+  margin-top: 5px;
+}
+.lab-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.run-check {
+  width: 100%;
+  margin-top: 6px;
+}
+.cal-readings {
+  margin-top: 12px;
+}
+.cal-readings div,
+.port-plot label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 14px/1.8 var(--mono);
+}
+.cal-readings b {
+  width: 40px;
+}
+.cal-readings span:last-child {
+  width: 86px;
+  text-align: right;
+}
+.circuit-program {
+  font: 15px/2 var(--mono);
+  color: #d3cbff;
+  padding: 10px 13px;
+  border-radius: 10px;
+  text-align: center;
+  background: #0d1428;
+  border: 1px solid #a0aecc33;
+}
+.port-plot {
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #67789f4d;
+  background: #101b31;
+  margin: 16px 0;
+}
+.port-plot div {
+  display: grid;
+  grid-template-columns: 1fr 68px 62px;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+  font: 15px var(--mono);
+}
+.port-plot strong {
+  text-align: left;
+  font: 600 15px 'Inter Variable';
+}
+#lab-body .port-plot label {
+  display: flex;
+  color: white;
+  font-size: 15px;
+}
+.readings {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+.readings b {
+  font: 14px var(--mono);
+  text-align: right;
+  color: #ded3ff;
+}
+.lab-feedback {
+  position: absolute;
+  clip-path: inset(50%);
+}
+@media (max-width: 1050px) {
+  .lab-grid {
+    grid-template-columns: 1.17fr 1fr;
+  }
+  .lab-visual,
+  .lab-instruction {
+    padding: 20px;
+  }
+  .station-list button {
+    font-size: 13px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  #workshop .station-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  #workshop {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    font-size: 14px;
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+  .lab-head {
+    padding: 10px 14px;
+  }
+  .lab-head h2 {
+    font-size: 21px;
+  }
+  .lab-head small,
+  .lab-kicker {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .lab-head button {
+    padding: 0 7px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .lab-flow button {
+    font-size: 12px;
+    padding: 0 3px;
+    gap: 4px;
+    min-height: 43px;
+  }
+  .lab-flow b {
+    display: none;
+  }
+  .lab-grid {
+    display: block;
+  }
+  .lab-visual,
+  .lab-instruction {
+    padding: 16px;
+    border: none;
+  }
+  .lab-visual .optics {
+    width: 100%;
+    margin: 0 auto 6px;
+    max-width: 480px;
+  }
+  #workshop .station-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  #workshop .station-list button {
+    font-size: 12px;
+    min-height: 39px;
+  }
+  .station-list b {
+    font-size: 11px;
+  }
+  #workshop h3 {
+    font-size: 20px;
+  }
+  #lab-body .circuit-program {
+    font-size: 13px;
+    padding: 6px 2px;
+  }
+  #lab-body select {
+    font-size: 16px;
+  }
+  .port-plot {
+    padding: 10px 12px;
+    margin: 9px 0;
+  }
+  .port-plot div {
+    grid-template-columns: 1fr 56px 48px;
+    font-size: 13px;
+  }
+  .port-plot strong {
+    font-size: 13px;
+  }
+  #lab-body .port-plot label {
+    margin: 5px 0;
+  }
+}
+@media (max-width: 365px) {
+  .lab-head small {
+    font-size: 9px;
+  }
+  #workshop .station-list button {
+    padding: 0 3px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .lab-head > div:last-child {
+    gap: 0;
+  }
+  #lab-body select {
+    padding-inline: 4px;
+  }
+}

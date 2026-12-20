@@ -219,7 +219,7 @@ export function codeView(f: Frame, override = '') {
   return `<select id="source" aria-label="Source excerpt"><option value="">Follow film · ${i.beat.code}</option>${Object.keys(
     sources,
   )
-    .filter((k) => !(k in cases))
+    .filter((k) => !(k in cases) && k !== 'opticalJob')
     .map((k) => `<option value="${k}" ${override === k ? 'selected' : ''}>${k}</option>`)
     .join('')}</select>
  ${invitation(id)}<h3>Live TypeScript</h3><small>${name}</small><pre><code>${highlight(body)}</code></pre><h3>Inputs &amp; outputs</h3><pre>${escape(JSON.stringify(data[id], (_, v) => (typeof v === 'number' ? +v.toPrecision(7) : v), 2))}</pre>`

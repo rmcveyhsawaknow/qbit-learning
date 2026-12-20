@@ -16,9 +16,11 @@ import { $, btn, icon } from './view/common'
 import { checks, Guide } from './lesson/guide'
 import { choices, caseView, suggested, cases } from './view/cases'
 import { studyGuide } from './view/guide'
+import { Workshop } from './lab/workshop'
 import { shell } from './view/shell'
 
 $('#app').innerHTML = shell
+const workshop = new Workshop()
 const guide = new Guide()
 let guideTask = ''
 const clock = new Clock(),
@@ -64,6 +66,7 @@ const help =
     ['R', 'Replay beat'],
     ['E', 'Explore / return'],
     ['G', 'Chapter guide'],
+    ['L', 'Photon lab'],
     ['C', 'Captions'],
     ['M', 'Narration'],
     ['F', 'Fullscreen'],
@@ -164,7 +167,8 @@ function paint(force = false) {
     $('#finish').innerHTML =
       t === 960
         ? btn('restart', 'Replay film', icon('RotateCcw') + ' Replay') +
-          btn('explore', 'Explore the result', icon('Compass') + ' Explore')
+          btn('explore', 'Explore the result', icon('Compass') + ' Explore') +
+          btn('workshop', 'Open capstone lab', icon('FlaskConical') + ' Lab')
         : ''
     $('#scene-tools').innerHTML =
       (!lab && mode === 'story' && b === chapters[ch].beats.at(-1)
@@ -543,6 +547,25 @@ function action(d: string) {
     return
   }
   switch (d) {
+    case 'workshop':
+    case 'case-lab':
+      if (clock.playing) pause()
+      workshop.open(
+        d === 'workshop'
+          ? undefined
+          : {
+              task: choices.name === 'alignment' || choices.name === 'sourceCheck' ? 'phase' : 'arm',
+              phase: choices.degrees,
+              position: choices.name === 'audit' ? choices.position : 1,
+              layers: choices.name === 'audit' ? 25 : 30,
+              shortfall: choices.name === 'printPlan' ? choices.shortfall : base.short,
+              seed: choices.seed,
+              shots: choices.shots,
+              basis: 'both',
+              sign: 1,
+            },
+      )
+      break
     case 'case':
       choices.name = suggested(source || frame.i.beat.code)
       if (clock.playing) pause()
@@ -773,6 +796,7 @@ document.addEventListener('change', (event) => {
   }
 })
 document.addEventListener('keydown', (e) => {
+  if (workshop.dialog.open) return
   const el = e.target as HTMLElement
   if (e.key === 'Escape') {
     panelMode('story')
@@ -794,6 +818,7 @@ document.addEventListener('keydown', (e) => {
     ']': 'next',
     '/': 'search',
     g: 'guide',
+    l: 'workshop',
     c: 'cc',
     m: 'voice',
     r: 'again',

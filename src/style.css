@@ -1722,3 +1722,67 @@ summary {
   color: white;
   margin-bottom: 0;
 }
+
+.tools [data-do='workshop'] {
+  color: #cfc3ff;
+}
+@media (min-width: 841px) and (max-width: 1210px) {
+  .tools span,
+  .tools i {
+    display: none;
+  }
+  .tools button {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 700px) {
+  .tools [data-do='workshop'] span {
+    display: inline;
+  }
+  .tools [data-do='workshop'] {
+    gap: 4px;
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  #finish {
+    gap: 6px;
+  }
+  #finish button {
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  .tools {
+    gap: 0;
+  }
+  .tools [data-do='workshop'] span {
+    display: none;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  #finish button svg {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .time {
+    font-size: 10px;
+    gap: 2px;
+    margin: 0;
+  }
+  .secondary {
+    gap: 0;
+  }
+  .voice-menu select {
+    font-size: 11px;
+    width: 87px;
+    padding-inline: 2px;
+  }
+  .transport button:not(.play),
+  .speed {
+    min-width: 32px;
+  }
+}

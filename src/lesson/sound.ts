@@ -34,7 +34,10 @@ export class Soundtrack {
       const response = await fetch(track)
       if (!response.ok) throw Error('Missing recording')
       this.url = URL.createObjectURL(await response.blob())
+      // Start loading the seekable file explicitly. Mobile WebKit can defer
+      // metadata until playback even when preload is set to auto.
       this.audio.src = this.url
+      this.audio.load()
       this.update()
     } catch {
       this.fail()

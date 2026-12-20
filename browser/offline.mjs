@@ -37,8 +37,25 @@ try {
     if ([730, 960].includes(s)) await p.screenshot({ path: 'offline/frame-' + s + '.png' })
   }
   assert.match(await p.locator('#labels').innerText(), /31 layers/)
+  await p.locator('[data-do="workshop"]').first().click()
+  const action = async (id) =>
+    p
+      .locator('[data-action="' + id + '"]')
+      .last()
+      .click()
+  for (const slot of [0, 1, 0, 1, 1, 0]) await action('fit-' + slot)
+  await p.screenshot({ path: 'offline/photon-lab.png' })
+  await action('go-1')
+  await p.locator('#opt-trim').selectOption('-30')
+  await action('calibrate')
+  await action('go-2')
+  await p.locator('#opt-layers').selectOption('31')
+  await action('run')
+  assert.match(await p.locator('#workshop').innerText(), /1.101414 mm/)
   assert.deepEqual(issues, [])
-  console.log('Offline HTML rendered with WebGL2, fonts and math. No network requests or browser errors.')
+  console.log(
+    'Offline HTML rendered with WebGL2, audio, fonts, math and the photon lab. No network requests or browser errors.',
+  )
 } finally {
   await browser.close()
 }

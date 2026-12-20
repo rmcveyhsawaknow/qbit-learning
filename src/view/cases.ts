@@ -113,5 +113,7 @@ export function caseView() {
  ${name === 'printPlan' ? '' : '<div class="between"><small>Seed ' + seed + '</small>' + btn('case-seed', 'New example seed', icon('RotateCw') + ' New seed') + '</div>'}
  <div class="case-output" role="status">${output}<p>${meaning}</p></div>
  <small>${demo.note}</small><p>${btn('case-film', 'See in film', icon('Play') + ' See in film · ' + time(demo.at))}</p>
+  ${name === 'sourceCheck' ? '<p>A pair needs two channels. Practice one analyzer in the lab.</p>' : ''}
+ ${btn('case-lab', 'Open in photon lab', icon('FlaskConical') + ' Open in photon lab', 'class="return"')}
  <h3>Running TypeScript</h3><small>${source.name}</small><pre><code>${highlight(source.body)}</code></pre></section>`
 }
