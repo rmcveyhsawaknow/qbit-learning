@@ -30,6 +30,7 @@ import {
   Download,
   ArrowRight,
   ChevronsRight,
+  GraduationCap,
 } from 'lucide'
 const icons = {
   Play,
@@ -60,6 +61,7 @@ const icons = {
   Download,
   ArrowRight,
   ChevronsRight,
+  GraduationCap,
 }
 export type Icon = keyof typeof icons
 export const icon = (k: Icon) =>

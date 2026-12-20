@@ -13,9 +13,13 @@ import { engineering } from './view/engineering'
 import { indexer, indexState, results, syncIndex, type Tab } from './view/indexer'
 import { derivation, codeView, explore, fillStats } from './view/inspector'
 import { $, btn, icon } from './view/common'
+import { checks, Guide } from './lesson/guide'
+import { studyGuide } from './view/guide'
 import { shell } from './view/shell'
 
 $('#app').innerHTML = shell
+const guide = new Guide()
+let guideTask = ''
 const clock = new Clock(),
   timeline = $<HTMLInputElement>('#timeline'),
   canvas = $<HTMLCanvasElement>('canvas')
@@ -58,6 +62,7 @@ const help =
     ['[  ]', 'Previous / next chapter'],
     ['R', 'Replay beat'],
     ['E', 'Explore / return'],
+    ['G', 'Chapter guide'],
     ['C', 'Captions'],
     ['M', 'Narration'],
     ['F', 'Fullscreen'],
@@ -82,19 +87,36 @@ function refreshPanel(force = false) {
     const top = panel.scrollTop,
       el = document.activeElement as HTMLElement
     const key = el?.dataset.do
+    const ch = chapterAt(clock.t)
+    const end = chapters[ch + 1]?.start ?? 960
     panel.innerHTML =
-      mode === 'math'
-        ? derivation(frame)
-        : mode === 'code'
-          ? codeView(frame, source)
-          : mode === 'help'
-            ? help
-            : mode === 'index'
-              ? indexer(clock.t)
-              : explore(frame)
-    if (mode === 'explore') fillStats(panel, frame, pinned)
+      mode === 'guide'
+        ? studyGuide(ch, guide, clock.t >= end - 0.05)
+        : mode === 'math'
+          ? derivation(frame)
+          : mode === 'code'
+            ? codeView(frame, source)
+            : mode === 'help'
+              ? help
+              : mode === 'index'
+                ? indexer(clock.t)
+                : explore(frame)
+    if (mode === 'explore') {
+      if (guideTask === frame.i.beat.chapter)
+        panel
+          .querySelector('.return')!
+          .insertAdjacentHTML(
+            'afterend',
+            '<div class="guide-task">' +
+              checks[guideTask].task +
+              '<br>' +
+              btn('guide', 'Back to quick check', 'Back to quick check') +
+              '</div>',
+          )
+      fillStats(panel, frame, pinned)
+    }
     panel.scrollTop = top
-    if (key && mode === 'explore')
+    if (key && (mode === 'explore' || mode === 'guide'))
       panel.querySelector<HTMLElement>('[data-do="' + key + '"]')?.focus({ preventScroll: true })
     lastPanel = id
   }
@@ -142,6 +164,9 @@ function paint(force = false) {
           btn('explore', 'Explore the result', icon('Compass') + ' Explore')
         : ''
     $('#scene-tools').innerHTML =
+      (!lab && mode === 'story' && b === chapters[ch].beats.at(-1)
+        ? btn('guide', 'Quick check', icon('GraduationCap') + ' Quick check', 'class="check-link"')
+        : '') +
       (lab ? btn('return', 'Return to film', icon('Play') + ' Return to film') : '') +
       (b.scene === 'bench'
         ? btn('compact', 'Compact view', compact ? 'Stacked view' : 'Compact view', 'class="compact"')
@@ -215,7 +240,17 @@ function paint(force = false) {
 }
 function loop() {
   raf = 0
+  const end = chapters[chapterAt(clock.t) + 1]?.start ?? 960
   clock.tick()
+  if (guide.auto && clock.t >= end) {
+    clock.playing = false
+    clock.seek(end === 960 ? end : end - 0.01)
+    voice.cancel()
+    remember()
+    panelMode('guide')
+    panel.querySelector<HTMLElement>('fieldset button')?.focus()
+    return
+  }
   if (!clock.playing) {
     voice.cancel()
     remember()
@@ -233,8 +268,11 @@ function pause() {
 }
 function playFilm() {
   if (lab) leave()
+  if (mode === 'guide') panelMode('story')
   $('#resume').hidden = true
   if (clock.playing) return
+  const end = chapters[chapterAt(clock.t) + 1]?.start
+  if (end && clock.t === end - 0.01) clock.seek(end)
   voice.reset()
   clock.play()
   paint(true)
@@ -244,13 +282,17 @@ function panelMode(next: string) {
   mode = next
   aside.hidden = next === 'story'
   $('#workspace').classList.toggle('opened', !aside.hidden)
-  for (const k of ['story', 'math', 'code', 'index', 'explore']) setStatus(k, k === next)
+  for (const k of ['story', 'math', 'code', 'index', 'explore', 'guide']) setStatus(k, k === next)
   $('aside h2').textContent =
     (
-      { index: 'Index', help: 'Shortcuts', explore: 'Explore', code: 'Code', math: 'Math' } as Record<
-        string,
-        string
-      >
+      {
+        guide: 'Learning guide',
+        index: 'Index',
+        help: 'Shortcuts',
+        explore: 'Explore',
+        code: 'Code',
+        math: 'Math',
+      } as Record<string, string>
     )[next] || ''
   if (mode === 'code') source = ''
   panel.scrollTop = 0
@@ -258,6 +300,7 @@ function panelMode(next: string) {
   refreshPanel(true)
 }
 function leave() {
+  guideTask = ''
   lab = null
   stage.reset()
   panelMode('story')
@@ -473,7 +516,54 @@ function change(d: string) {
 
 function action(d: string) {
   const ch = chapterAt(clock.t)
+  const current = chapters[ch],
+    check = checks[current.id]
+  if (d.startsWith('review-')) {
+    jump(chapters[+d.slice(7)].start, true)
+    panelMode('guide')
+    panel.querySelector<HTMLElement>('fieldset button')?.focus()
+    return
+  }
+  if (d.startsWith('answer-') || d === 'retry' || d === 'guide-clear') {
+    if (d === 'guide-clear') guide.answers = {}
+    else if (d === 'retry') delete guide.answers[current.id]
+    else guide.answers[current.id] = +d.slice(7)
+    guide.save()
+    refreshPanel(true)
+    if (d.startsWith('answer-')) {
+      const message = $('#explanation')
+      $('#notice').textContent = message.textContent
+      message.scrollIntoView({ block: 'nearest' })
+    } else panel.querySelector<HTMLElement>('fieldset button')?.focus()
+    return
+  }
   switch (d) {
+    case 'guide':
+      if (mode === 'guide') {
+        panelMode(lab ? 'explore' : 'story')
+        break
+      }
+      if (clock.playing) pause()
+      panelMode('guide')
+      break
+    case 'guide-resume':
+      playFilm()
+      break
+    case 'guide-next':
+      panelMode('story')
+      jump(chapters[ch + 1]?.start ?? 960)
+      if (clock.t < 960) playFilm()
+      break
+    case 'guide-try':
+      jump(check.at, true)
+      guideTask = current.id
+      enter()
+      break
+    case 'guide-replay':
+      panelMode('story')
+      jump(atTime(check.at).at, true)
+      playFilm()
+      break
     case 'play':
       if (clock.playing) pause()
       else playFilm()
@@ -625,7 +715,12 @@ document.addEventListener('input', (event) => {
   fillStats(panel, frame, pinned)
 })
 document.addEventListener('change', (event) => {
-  const el = event.target as HTMLSelectElement
+  const el = event.target as HTMLInputElement | HTMLSelectElement
+  if (el.id === 'auto-check') {
+    guide.auto = (el as HTMLInputElement).checked
+    guide.save()
+    return
+  }
   if (el.closest('.speed')) {
     clock.setRate(+el.value)
     voice.reset()
@@ -668,6 +763,7 @@ document.addEventListener('keydown', (e) => {
     '[': 'prev',
     ']': 'next',
     '/': 'search',
+    g: 'guide',
     c: 'cc',
     m: 'voice',
     r: 'again',
