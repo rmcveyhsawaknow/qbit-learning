@@ -13,7 +13,7 @@ export const shell = `
  <div class="brand"><img src="/mark.svg" alt="">From Qubit to Part</div>
  <nav class="depth" aria-label="Lesson depth">
  ${btn('story', 'Story', icon('BookOpen') + 'Story', 'aria-pressed="true"')}${btn('math', 'Math', icon('Sigma') + 'Math')}${btn('code', 'Code', icon('CodeXml') + 'Code')}
- </nav>
+  ${btn('guide', 'Guide', icon('GraduationCap') + 'Guide')}</nav>
  <div class="tools">${btn('explore', 'Explore', icon('Compass') + '<span>Explore</span>')}<i></i>${btn('index', 'Index', icon('List') + '<span>Index</span>')}</div>
 </header>
 <div id="workspace">

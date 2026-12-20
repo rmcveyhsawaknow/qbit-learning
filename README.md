@@ -69,3 +69,7 @@ Print flat along build Z at 0.20 mm per layer. Ranking uses unrounded drops acro
 - TU Delft, [Euler–Bernoulli beam elements](https://teachbooks.tudelft.nl/computational-modelling/structural_linear/euler_bernouilli.html). NGSolve, [Static condensation](https://docu.ngsolve.org/latest/i-tutorials/unit-1.4-staticcond/staticcond.html). MIT OpenCourseWare, [Beam deflection](https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec20/).
 - Fang et al., including NIST researchers Seppala and Migler, [Estimations of the effective Young’s modulus of specimens prepared by fused filament fabrication](https://doi.org/10.1016/j.addma.2021.101983). The lesson uses illustrative material inputs.
 - Three.js, [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html).
+
+## Chapter guide
+
+Open **Guide** (G) to pause at the current chapter. Enable **Pause for a check after each chapter** and continue watching for guided playback. The default film continues without stopping. A Quick check shortcut appears during the last beat of each chapter. Each question has feedback, a linked Explore experiment, a replay and a skip. Review all checks to revisit one or reset progress. Answers and the pause preference stay in browser storage when available. Add a record under the same chapter ID in `src/lesson/guide.ts` when extending the lesson.

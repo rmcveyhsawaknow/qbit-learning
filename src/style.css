@@ -1527,3 +1527,136 @@ summary {
     display: none;
   }
 }
+
+/* Chapter study guide */
+#panel .guide h3 {
+  margin: 14px 0 6px;
+}
+.guide-auto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.guide-auto input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.milestones {
+  display: flex;
+  gap: 3px;
+  margin-top: 9px;
+}
+.milestones i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: #364054;
+}
+.milestones .here {
+  background: var(--lav);
+}
+.milestones .done {
+  background: #5de3d1;
+}
+.guide fieldset {
+  border: none;
+  margin: 18px 0 6px;
+  padding: 0;
+  min-width: 0;
+}
+.guide legend {
+  color: var(--lav);
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+#panel .guide fieldset p {
+  font-size: 16px;
+  line-height: 1.42;
+  margin: 6px 0 12px;
+  color: white;
+}
+#panel .guide fieldset button:not(.row) {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  white-space: normal;
+  line-height: 1.4;
+}
+.guide fieldset button b {
+  font: 13px var(--mono);
+  color: var(--lav);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.guide-actions {
+  display: flex;
+  gap: 8px;
+}
+.guide .feedback,
+.guide-task {
+  margin: 12px 0;
+  background: #111e32;
+  border-radius: 4px 10px 10px 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--lav);
+}
+.guide .good {
+  border-color: #5de3d1;
+}
+.guide .good b {
+  color: #5de3d1;
+}
+.guide .retry {
+  border-color: #ffcb87;
+}
+.guide .retry b {
+  color: #ffcb87;
+}
+.guide details {
+  margin-top: 24px;
+}
+.guide-task button {
+  margin-top: 8px;
+}
+#scene-tools .check-link {
+  color: #cbbeff;
+  background: #30294c;
+  font-size: 13px;
+}
+@media (min-width: 701px) and (max-width: 1130px) {
+  .depth button {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  .depth button svg {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .depth button {
+    padding: 0;
+    gap: 6px;
+  }
+  #scene-tools .check-link {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  #scene-tools .check-link svg {
+    display: none;
+  }
+}
+@media (max-width: 395px) {
+  .depth button svg {
+    display: none;
+  }
+}
