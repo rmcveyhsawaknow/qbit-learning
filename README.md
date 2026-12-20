@@ -17,7 +17,7 @@ npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Visit `http://127.0.0.1:5173/`. Press Play once. The app uses local assets and works without an internet connection after installation with the local web server running. If a local English browser voice is unavailable, the captions carry the entire lesson. A slow voice or playback above 1.5× switches to captions. Browser speech and fullscreen support vary. WebGL2 loss switches the diagrams to SVG and text until restoration.
+Visit `http://127.0.0.1:5173/`. Press Play once. The app uses local assets and works without an internet connection after installation with the local web server running. The default **Calm voice** is a bundled synthetic recording. Choose Device voice or Captions only beside the speaker. Replay a beat with R to compare voices. Captions cover the recording at 4×, a missing or slow device voice, and device speech above 1.5×. See [audio production and Safari checks](docs/audio.md). Browser speech and fullscreen support vary. WebGL2 loss switches the diagrams to SVG and text until restoration.
 
 - Space plays or pauses. Left and right seek ten seconds. Brackets change chapters. R repeats a beat. Press / for the transcript, ? for all shortcuts and Escape to close an inspector.
 - Story, Math and Code keep the same time. Code extracts marked regions from the actual TypeScript using Vite raw imports. Explore freezes a separate copy of the experiment. Drag the model to orbit. Return to film discards the copy and resumes. A local resume offer is independent of a deep link.

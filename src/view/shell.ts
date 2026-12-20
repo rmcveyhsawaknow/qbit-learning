@@ -43,9 +43,10 @@ export const shell = `
  <div class="time"><span id="elapsed">00:00</span><span> / 16:00</span></div>
  ${control('again', 'Replay this beat', 'Repeat')}
  </div>
- <div id="sound-status"></div>
+ <div id="sound-status" role="status"></div>
  <div class="secondary">
- ${control('voice', 'Narration', 'Volume2')}${control('cc', 'Captions', 'Captions')}
+ ${control('voice', 'Narration', 'Volume2')}<label class="voice-menu" title="Choose narration">
+<select id="voice-choice" aria-label="Choose narration"><option value="studio">Calm voice</option><option value="device">Device voice</option><option value="silent">Captions only</option></select></label>${control('cc', 'Captions', 'Captions')}
  <label class="speed"><span>1×</span><select aria-label="Playback speed">${[0.5, 0.75, 1, 1.25, 1.5, 2, 4].map((n) => `<option ${n === 1 ? 'selected' : ''} value="${n}">${n}×</option>`).join('')}</select></label>
  ${control('help', 'Keyboard shortcuts', 'Keyboard')}${control('full', 'Fullscreen', 'Maximize')}
  </div></div>
