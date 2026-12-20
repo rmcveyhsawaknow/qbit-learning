@@ -1,3 +1,4 @@
+import { invitation, cases } from './cases'
 import { type Arm, base, reference, shape, assemble, direct } from '../math/beam'
 import { odds, gate, H, repeat } from '../math/quantum'
 import { read, evaluate, reduce, recover, trial } from '../math/solver'
@@ -218,9 +219,10 @@ export function codeView(f: Frame, override = '') {
   return `<select id="source" aria-label="Source excerpt"><option value="">Follow film · ${i.beat.code}</option>${Object.keys(
     sources,
   )
+    .filter((k) => !(k in cases))
     .map((k) => `<option value="${k}" ${override === k ? 'selected' : ''}>${k}</option>`)
     .join('')}</select>
- <h3>Live TypeScript</h3><small>${name}</small><pre><code>${highlight(body)}</code></pre><h3>Inputs &amp; outputs</h3><pre>${escape(JSON.stringify(data[id], (_, v) => (typeof v === 'number' ? +v.toPrecision(7) : v), 2))}</pre>`
+ ${invitation(id)}<h3>Live TypeScript</h3><small>${name}</small><pre><code>${highlight(body)}</code></pre><h3>Inputs &amp; outputs</h3><pre>${escape(JSON.stringify(data[id], (_, v) => (typeof v === 'number' ? +v.toPrecision(7) : v), 2))}</pre>`
 }
 function inHFor(e: ReturnType<typeof experiment>['before']) {
   return e.map((s) => gate(s, H))
