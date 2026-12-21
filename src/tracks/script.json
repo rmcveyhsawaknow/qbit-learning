@@ -1,0 +1,186 @@
+{
+  "basics": [
+    "A switch gives one answer. A qubit also gives one answer when we read it.",
+    "Now look at the arrows. Both experiments give equal odds, but one arrow points the other way.",
+    "This last gate adds the arrows for zero, and subtracts them for one.",
+    "One sum vanishes. The other survives. That hidden difference is called relative phase.",
+    "Try turning the second arrow. Which output wins when the arrows point together?"
+  ],
+  "schedule": [
+    "Two jobs share a resource. Give each job an early or a late slot.",
+    "Each bit names a slot. Zero one and one zero keep the jobs apart.",
+    "Start with four equal chances. A phase marks the separated plans without changing their odds.",
+    "Now mix the paths. Interference moves probability toward the two good plans.",
+    "We can check all four by hand. For a real schedule, compare against a classical scheduler."
+  ],
+  "risk": [
+    "A rare event carries a cost. What should we budget for one trial, on average?",
+    "We supply the chance of the event. A rotation puts that chance into the one outcome.",
+    "Prepare and read fresh qubits. Count the ones and divide by the number of trials.",
+    "Multiply by the cost. The sampled estimate moves around the exact average.",
+    "Simple multiplication wins here. A larger quantum approach must also pay to load the risk model."
+  ],
+  "material": [
+    "Picture one electron shared between two sites. Which combination has the lowest energy?",
+    "The two arrows give the weights and signs of the sites in our model.",
+    "Read in two directions. One reveals the imbalance. The other reveals how the sites mix.",
+    "Turn the angle and watch the energy fall, then rise. The valley marks the best combination.",
+    "Check the valley against a direct calculation. Real materials need many more states."
+  ],
+  "alignment": [
+    "Imagine two paths through a light sensor. One detector should stay dark.",
+    "A small delay turns one arrow. When the paths meet, cancellation is incomplete.",
+    "A photon can now reach the dark port. Count how often that happens.",
+    "Bring the phase error down. Watch the fraction of stray clicks shrink.",
+    "A quiet port is encouraging. Check losses and background counts before trusting a real sensor."
+  ],
+  "sourceCheck": [
+    "Two sources send paired signals. Are we seeing entanglement, or just copies of a random bit?",
+    "Read both sides the usual way. Both sources always agree.",
+    "Now give each side the same mixing gate before you read it.",
+    "The random copies sometimes disagree. Our ideal entangled pair still matches.",
+    "This separates our two models. A physical source needs more tests before we can certify it."
+  ],
+  "audit": [
+    "A sensor sits on a flexible arm. How far will the end bend under a load?",
+    "The classical model keeps two numbers at the tip. One measures drop, the other describes tilt.",
+    "A qubit represents their ratio. Mixing the paths reveals the relative sign.",
+    "Move the load inward. Both methods predict a smaller drop. Sampled readings can miss the target.",
+    "Use the direct solve here. Include preparation, measurements and reconstruction when timing a quantum trial."
+  ],
+  "printPlan": [
+    "A printed arm has to stay above a clearance line. How light can we make it?",
+    "Try twenty nine layers. The thin arm bends too far under our load.",
+    "Thirty layers pass on paper. What happens if the printer leaves the part slightly thin?",
+    "One more layer clears the line even with a tenth of a millimeter missing.",
+    "This sweep is classical. Measure a matching test piece before accepting the design."
+  ],
+  "agriculture": [
+    "Two fields need irrigation, but they share one pump. When should each field get water?",
+    "Compare with a pump timer. Then add water limits and weather before judging a larger schedule."
+  ],
+  "air": [
+    "Two aircraft need the same inspection bay before departure. Can we avoid a clash?",
+    "Check against a maintenance planner. Count missed departures as well as computing time."
+  ],
+  "auto": [
+    "A vehicle sensor needs a light mounting arm. Can it hold position under load?",
+    "Compare with a beam calculation, then measure vibration and movement on the actual mount."
+  ],
+  "banking": [
+    "A lender wants to estimate the average loss from missed repayments.",
+    "Check against historical losses. A faster calculation cannot fix unreliable default probabilities."
+  ],
+  "chemicals": [
+    "A chemist wants to understand how an electron moves between two bonding sites.",
+    "Compare with a chemistry solver using the same model. Add interactions before drawing chemical conclusions."
+  ],
+  "construction": [
+    "Two crews need the same crane. Can they finish without waiting on each other?",
+    "Start with a booking calendar. Real lifts must also respect sequence, permits and safety limits."
+  ],
+  "education": [
+    "A teaching lab has two photon sources with identical first results. What should students test next?",
+    "Ask students to predict the second measurement, then explain why one comparison was inconclusive."
+  ],
+  "electricity": [
+    "Two large batteries share a feeder. Charging both at once could exceed its limit.",
+    "Compare with a grid dispatch solver. Check actual power limits before counting any saving."
+  ],
+  "environment": [
+    "A field instrument uses light to detect tiny changes. How would you spot a drifting reference?",
+    "Compare with calibrated reference readings. Temperature drift can imitate a change in the environment."
+  ],
+  "food": [
+    "Two food batches need the same packing line. Can we separate their time slots?",
+    "Compare with a production calendar. A real plan must include cleaning time between batches."
+  ],
+  "government": [
+    "Two neighborhoods need repairs. Only one public works crew is available.",
+    "Check a dispatch plan for travel time and fair access before comparing how fast it runs."
+  ],
+  "health": [
+    "Two hospital teams need the same scanner. Can we avoid double booking?",
+    "Compare with the booking system. A clinical team must still set priorities and urgent exceptions."
+  ],
+  "hospitality": [
+    "A hotel loses income when a reserved room goes unused. What does that cost on average?",
+    "Check predictions against actual empty rooms. Include replacements and cancellations before pricing a policy."
+  ],
+  "insurance": [
+    "An insurer needs a reserve for a possible storm claim. Start with one policy.",
+    "Compare with the average payout formula. Real storms can trigger many claims together."
+  ],
+  "it": [
+    "Two computing jobs compete for one accelerator. Can we schedule them without a collision?",
+    "Compare against a queue manager. Count waiting time, data transfers and the cost of each run."
+  ],
+  "logistics": [
+    "Two trucks arrive at a warehouse with a single loading dock. Who gets which slot?",
+    "Compare against a dispatch solver. Add delivery windows and driver hours to test a real route."
+  ],
+  "manufacturing": [
+    "A factory needs a light printed bracket. Will it still fit if the print comes out thin?",
+    "Compare measured thickness and drop across a print batch. Use the classical sweep as your baseline."
+  ],
+  "media": [
+    "Two animation teams need the same rendering machine. Can both meet their deadlines?",
+    "Compare with the studio queue. Measure late frames and machine time over a whole production."
+  ],
+  "mining": [
+    "Two mine vehicles need the same charging station. They cannot charge together.",
+    "Compare with a fleet scheduler. Include travel, battery range and shift limits."
+  ],
+  "oil": [
+    "A remote pump station could lose production during a shutdown. What is the expected cost?",
+    "Check observed downtime against the model. Shared equipment can make failures happen together."
+  ],
+  "pharma": [
+    "A researcher wants a first estimate of electronic energy in a molecular fragment.",
+    "Check a small reference calculation first. Electronic energy alone cannot predict how a medicine performs."
+  ],
+  "property": [
+    "A landlord wants to budget for a vacant unit. How much rent is at risk?",
+    "Compare with the rent roll. Check how vacancy rates change by location and season."
+  ],
+  "retail": [
+    "A shop could run out of a popular item. How much margin might it lose?",
+    "Compare with actual sales and stock records. Adjust for customers switching to another item."
+  ],
+  "services": [
+    "Two client projects need the same specialist. Can a planner prevent a conflict?",
+    "Compare with a staffing calendar. Include deadlines and required skills as the team grows."
+  ],
+  "chips": [
+    "A chip designer wants to understand an electron shared across two tiny regions.",
+    "Compare with a numerical device model. Real chips also involve many electrons and temperature effects."
+  ],
+  "telecom": [
+    "A fiber link carries light along two paths. Can we detect a change in their relative delay?",
+    "Check against a conventional optical monitor. Compare sensitivity at the same power and measurement time."
+  ],
+  "water": [
+    "Two treatment tanks share a pump. How do we avoid asking it to do two jobs at once?",
+    "Check the result against a pump schedule. Include storage levels and minimum flow on a real network."
+  ],
+  "wholesale": [
+    "A distributor risks a late shipment and a penalty. What should the planning team allow for?",
+    "Compare predicted penalties with invoices. One upstream delay can affect many orders."
+  ],
+  "nonprofit": [
+    "Two outreach teams need one van. Can we schedule both visits without a conflict?",
+    "Compare with the volunteer calendar. Add travel and accessibility needs before comparing larger plans."
+  ],
+  "sports": [
+    "Two teams need the same training ground. Which bookings keep them apart?",
+    "Compare with a shared calendar. For a full season, include travel and rest days."
+  ],
+  "defense": [
+    "Two maintenance teams share one test bench. When can each team use it?",
+    "Compare with the maintenance roster. Track equipment availability and the cost of delays."
+  ],
+  "research": [
+    "A research group receives a new photon source. How can they test what it produces?",
+    "Compare with a calibrated source and measure in more settings before making an experimental claim."
+  ]
+}

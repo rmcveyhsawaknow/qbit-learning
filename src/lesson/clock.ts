@@ -6,24 +6,25 @@ export function time(t: number) {
   return [Math.floor(n / 60), n % 60].map((x) => String(x).padStart(2, '0')).join(':')
 }
 export class Clock {
+  constructor(readonly end = duration) {}
   t = 0
   rate = 1
   playing = false
   private start = 0
   private offset = 0
   seek(t: number, now = performance.now()) {
-    this.t = this.offset = clamp(t, 0, duration)
+    this.t = this.offset = clamp(t, 0, this.end)
     this.start = now
   }
   tick(now = performance.now()) {
     if (this.playing) {
-      this.t = clamp(this.offset + (now - this.start) * 0.001 * this.rate, 0, duration)
-      if (this.t >= duration) this.playing = false
+      this.t = clamp(this.offset + (now - this.start) * 0.001 * this.rate, 0, this.end)
+      if (this.t >= this.end) this.playing = false
     }
     return this.t
   }
   play(now = performance.now()) {
-    this.seek(this.t === duration ? 0 : this.t, now)
+    this.seek(this.t === this.end ? 0 : this.t, now)
     this.playing = true
   }
   pause(now = performance.now()) {

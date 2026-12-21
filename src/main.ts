@@ -17,6 +17,7 @@ import { checks, Guide } from './lesson/guide'
 import { choices, caseView, suggested, cases } from './view/cases'
 import { studyGuide } from './view/guide'
 import { Workshop } from './lab/workshop'
+import { Tracks } from './tracks/player'
 import { shell } from './view/shell'
 
 $('#app').innerHTML = shell
@@ -57,6 +58,15 @@ const voice = new Soundtrack(() => {
 })
 const stage = new Stage(canvas, () => paint(true))
 let frame = snapshot(authored(0))
+const tracks = new Tracks(stage, canvas, voice, (at, job) => {
+  if (at !== undefined) {
+    if (lab) leave()
+    panelMode('story')
+    jump(at, true)
+    if (job) workshop.open(job)
+    else playFilm()
+  } else paint(true)
+})
 const help =
   '<h3>Keyboard shortcuts</h3><dl>' +
   [
@@ -67,6 +77,7 @@ const help =
     ['E', 'Explore / return'],
     ['G', 'Chapter guide'],
     ['L', 'Photon lab'],
+    ['T', 'Learning tracks'],
     ['C', 'Captions'],
     ['M', 'Narration'],
     ['F', 'Fullscreen'],
@@ -129,6 +140,10 @@ function refreshPanel(force = false) {
   if (mode === 'index') syncIndex(panel, clock.t)
 }
 function paint(force = false) {
+  if (tracks.dialog.open) {
+    tracks.paint(force)
+    return
+  }
   const t = clock.t,
     b = atTime(t),
     ch = chapterAt(t),
@@ -341,8 +356,14 @@ function jump(t: number, rememberHistory = false, id = '') {
   remember()
 }
 function goHash() {
-  const params = new URLSearchParams(location.hash.slice(1)),
-    id = params.get('concept')
+  const params = new URLSearchParams(location.hash.slice(1))
+  if (params.has('track')) {
+    if (clock.playing) pause()
+    tracks.open(params)
+    return
+  }
+  if (tracks.dialog.open) tracks.close(undefined, undefined, false)
+  const id = params.get('concept')
   const match = concepts.find((c) => c.id === id)
   const t = params.has('t') ? Number(params.get('t')) : (match?.spans[0][0] ?? 0)
   jump(Number.isFinite(t) ? t : 0)
@@ -553,6 +574,10 @@ function action(d: string) {
     return
   }
   switch (d) {
+    case 'tracks':
+      if (clock.playing) pause()
+      tracks.open()
+      break
     case 'workshop':
     case 'case-lab':
       if (clock.playing) pause()
@@ -729,7 +754,7 @@ document.addEventListener('input', (event) => {
     jump(+v)
     return
   }
-  if (el.type === 'search') {
+  if (el.type === 'search' && !tracks.dialog.open) {
     indexState.query = v
     $('#results-title').textContent = v ? 'Results' : 'Transcript'
     $('#results').innerHTML = results(v)
@@ -802,7 +827,7 @@ document.addEventListener('change', (event) => {
   }
 })
 document.addEventListener('keydown', (e) => {
-  if (workshop.dialog.open) return
+  if (workshop.dialog.open || tracks.dialog.open) return
   const el = e.target as HTMLElement
   if (e.key === 'Escape') {
     panelMode('story')
@@ -825,6 +850,7 @@ document.addEventListener('keydown', (e) => {
     '/': 'search',
     g: 'guide',
     l: 'workshop',
+    t: 'tracks',
     c: 'cc',
     m: 'voice',
     r: 'again',
@@ -840,6 +866,7 @@ document.addEventListener('keydown', (e) => {
 })
 let drag: number[] | null = null
 canvas.onpointerdown = (e) => {
+  if (tracks.dialog.open) return
   if (lab) {
     drag = [e.clientX, e.clientY, stage.yaw, stage.pitch]
     canvas.setPointerCapture(e.pointerId)
@@ -864,6 +891,7 @@ timeline.onpointermove = (e) => {
 }
 timeline.onpointerleave = timeline.onpointerup = () => ($('#preview').hidden = true)
 document.addEventListener('visibilitychange', () => {
+  if (tracks.dialog.open) return
   if (document.hidden) {
     resumeAfterHidden = clock.playing
     if (clock.playing) pause()

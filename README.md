@@ -6,6 +6,18 @@ How can two experiments look like coin tosses and then give opposite answers aft
 
 Press **Start learning**, then **Play**. Watch the 16-minute film or stop at a chapter to predict an outcome and get feedback. In the photon lab you can assemble a virtual experiment, calibrate the instruments and run a job. Everything runs on your phone or computer. You need no account or quantum hardware.
 
+## Pick a learning track
+
+Use **Learning tracks** under the title or press **T**. The film pauses while you look around. Close the chooser to return to your previous scene.
+
+- **Foundation** offers a short introduction to a qubit and the original 16-minute film.
+- **Explore a use case** has seven narrated simulations. Schedule two jobs, estimate an expected loss, find the lowest energy of a two-site model, align a sensor, compare two photon sources, check a sensor arm or plan a print allowance.
+- **Where will quantum fit in my industry?** covers 32 fields. Search for a field or a problem like “scanner” or “loan”. Each industry has its own narrated introduction and closing comparison around a shared experiment. The scenarios are teaching examples. They make no claims about a specific organization or hardware advantage.
+
+Pick a lesson to start. Drag its input to pause and experiment, then press Play to return to the guided example. Open the transcript to jump between scenes. A quick check gives feedback and saves completion in this browser. Compatible lessons can send the current phase, layer count or load position to the photon lab.
+
+To share a particular lesson, copy the address from the browser while it is open. A direct link such as `#track=industry&lesson=health` opens paused. Use `#track=all` to open the chooser. See [how to add an example](docs/tracks.md).
+
 ## Single-file edition
 
 For the downloadable edition, save `from-qubit-to-part.html` and open it in a modern browser. No network connection is needed. If your browser restricts local files, use the local server below. The archive also includes [the transcript and scene directions](docs/transcript.md) and [English WebVTT captions](docs/english.vtt).

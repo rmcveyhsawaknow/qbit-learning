@@ -72,7 +72,7 @@ export class Stage {
     })
     this.renderer?.dispose()
   }
-  draw(f: Frame, t: number, reduced: boolean, compact: boolean) {
+  draw(f: Frame, t: number, reduced: boolean, compact: boolean, solo = false) {
     const canvas = this.canvas,
       w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1,
@@ -162,6 +162,7 @@ export class Stage {
       this.pitch,
       this.scale,
       trip,
+      solo,
       hasGL,
     ].join('/')
     if (this.key !== key) {
@@ -190,15 +191,18 @@ export class Stage {
         )
       }
       if (shownSphere) {
-        pose(ball, x, y, r, 0, 0)
+        if (solo) pose(ball, 0.5, 0.5, Math.min(0.359, 0.34 * aspect), 0, 0)
+        else pose(ball, x, y, r, 0, 0)
         this.sphere.update(vec)
       }
       if (lever.visible) {
-        pose(lever, sx, sy, sr, -0.59, -0.22)
+        if (solo) pose(lever, 0.5, 0.48, Math.min(0.35, 0.29 * aspect), -0.59, -0.22)
+        else pose(lever, sx, sy, sr, -0.59, -0.22)
         this.toggle.update(dial)
       }
       if (arm) {
-        pose(part, ax, ay, (span * aspect) / p.L, 0.29, -0.18)
+        if (solo) pose(part, 0.52, 0.46, Math.min(0.76 * aspect, 1.45) / p.L, 0.36, -0.24)
+        else pose(part, ax, ay, (span * aspect) / p.L, 0.29, -0.18)
         this.arm.update(f)
       }
       if (hasGL) this.renderer!.render(this.scene, this.camera)

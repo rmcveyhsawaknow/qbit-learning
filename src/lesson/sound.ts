@@ -1,5 +1,5 @@
 import track from '../assets/narration.mp3?url'
-import { Narrator } from './voice'
+import { Narrator, type SpokenCue } from './voice'
 
 type Channel = 'studio' | 'device' | 'silent'
 const preference = 'qubit-part.voice.v1'
@@ -17,21 +17,25 @@ export class Soundtrack {
   private running = false
   private url = ''
 
-  constructor(private update: () => void) {
+  constructor(
+    private update: () => void,
+    recording = track,
+    id = 'narration',
+  ) {
     this.device = new Narrator(update)
     try {
       const value = localStorage.getItem(preference)
       if (value === 'device' || value === 'silent') this.channel = value
     } catch {}
     this.audio.preload = 'auto'
-    this.audio.id = 'narration'
+    this.audio.id = id
     document.body.append(this.audio)
     this.audio.onerror = () => this.fail()
-    void this.load()
+    void this.load(recording)
   }
-  private async load() {
+  private async load(recording: string) {
     try {
-      const response = await fetch(track)
+      const response = await fetch(recording)
       if (!response.ok) throw Error('Missing recording')
       this.url = URL.createObjectURL(await response.blob())
       // Start loading the seekable file explicitly. Mobile WebKit can defer
@@ -84,9 +88,10 @@ export class Soundtrack {
     this.blocked = false
     this.device.reset()
   }
-  tick(t: number, rate: number) {
+  tick(t: number, rate: number, cue?: SpokenCue & { audio: number }) {
     if (this.status(rate) || !this.enabled) return
-    if (this.channel === 'device') return this.device.tick(t, rate)
+    if (this.channel === 'device') return this.device.tick(t, rate, cue)
+    if (cue) t = cue.audio + (t - cue.at)
     const a = this.audio
     if (!this.running) {
       this.running = true
