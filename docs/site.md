@@ -24,32 +24,22 @@ The browser check covers desktop and phone layouts, the mobile menu, command and
 SITE_URL=https://rmcveyhsawaknow.github.io/qbit-learning/ npm run site:test
 ```
 
-## Publish an update
+## Automatic releases
 
-The source and built site have separate histories. Use a dedicated clean checkout of the Pages branch. Review the generated file list before pushing. Never merge that branch into the application source. A maintainer can run these commands after building and testing above.
+Merging a pull request into `main` publishes the update at the [existing address](https://rmcveyhsawaknow.github.io/qbit-learning/). Follow **Test and release GitHub Pages** in [Actions](https://github.com/rmcveyhsawaknow/qbit-learning/actions/workflows/pages.yml).
 
-```sh
-(
-  set -e
-  test -s .cache/pages/qbit-learning/learn/index.html
-  git fetch origin gh-pages
-  git worktree add --detach ../qbit-pages FETCH_HEAD
-  git -C ../qbit-pages rm -qr -- .
-  cp -R .cache/pages/qbit-learning/. ../qbit-pages/
-  git -C ../qbit-pages add --all
-  git -C ../qbit-pages diff --cached --stat
-)
-```
+1. Pull requests targeting `main` run the unit tests, Chromium suite, type check, production build, offline lesson and site checks. They leave the public site untouched.
+2. Each push to `main` repeats those checks. Only a successful run can send the tested files to the release job. An older run skips publishing if `main` has moved on.
+3. The release job updates the generated `gh-pages` branch and explicitly requests a Pages build. GitHub skips automatic branch builds for commits pushed with the built-in workflow token.
+4. The job compares the public revision, welcome page, lesson entry point, stylesheet, script, social image and offline download with the release files. After the first release, [revision.txt](https://rmcveyhsawaknow.github.io/qbit-learning/revision.txt) shows the published source commit.
 
-Once you have checked the staged changes in the new worktree, publish them.
+Keep **Settings → Pages → Deploy from a branch → gh-pages → /(root)**. The [workflow](../.github/workflows/pages.yml) uses GitHub's built-in token. Only the release job requests write access to repository contents and Pages. No custom secrets are needed. Edit the source on a development branch. Changes made directly to `gh-pages` will be replaced at the next release.
 
-```sh
-git -C ../qbit-pages commit -m "Update the public lesson and welcome page" &&
-  git -C ../qbit-pages push origin HEAD:gh-pages &&
-  git worktree remove ../qbit-pages
-```
+### Retry or recover
 
-For a fork, change the canonical URL, share metadata, repository links and the URL tested in `browser/site.mjs`. Select the publishing branch and its root under **Settings → Pages**. Keep `.nojekyll` with the generated files. The welcome page uses ordinary links, including `learn/#t=350&view=guide` and `learn/#t=730&view=lab`. The player handles these fragments locally.
+If a check fails before publication, the previous site stays live. If publication or public verification fails, inspect the failed step and check the live revision. A pushed release is never rolled back automatically. To retry the latest source, select **Run workflow** in Actions and choose `main`. To undo a bad release, revert the source change through a pull request to `main`.
+
+For a fork, update the canonical URL, share metadata, repository links and public URLs in `browser/site.mjs` and the workflow. Create a dedicated `gh-pages` branch containing only generated files and select its root in Pages settings. Keep `.nojekyll` with the generated files. The welcome page uses ordinary links, including `learn/#t=350&view=guide` and `learn/#t=730&view=lab`. The player handles these fragments locally.
 
 ## Artwork and credits
 

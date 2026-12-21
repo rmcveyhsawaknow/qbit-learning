@@ -46,7 +46,7 @@ The app uses local assets and works without an internet connection after install
 
 ## Holiday page
 
-The [public welcome page](https://rmcveyhsawaknow.github.io/qbit-learning/) includes the walkthrough, practical examples, source instructions and a one-file download. See [GitHub Pages instructions](docs/site.md) to build, check or update the site.
+The [public welcome page](https://rmcveyhsawaknow.github.io/qbit-learning/) includes the walkthrough, practical examples, source instructions and a one-file download. Pull requests run checks without publishing. After a merge to `main`, [GitHub Actions](https://github.com/rmcveyhsawaknow/qbit-learning/actions/workflows/pages.yml) tests, publishes and verifies the site automatically. See the [release guide](docs/site.md) for local builds and retries.
 
 ## Check and build
 
