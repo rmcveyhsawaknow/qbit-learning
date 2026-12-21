@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
+import { cues, industries, lessons, sectors, topics } from '../src/tracks/catalog.ts'
 
 const canonical = 'https://rmcveyhsawaknow.github.io/qbit-learning/'
 const server = process.env.SITE_URL
@@ -79,6 +80,84 @@ try {
   assert.equal(download.suggestedFilename(), 'from-qubit-to-part.html')
   assert((await stat(await download.path())).size > 10000000)
   console.log('Page, mobile navigation, social image, clipboard and offline download passed.')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open()
+  await page.locator('.actions .red').click()
+  await page.waitForSelector('#tr-title')
+  assert.equal(await page.locator('#tr-title').innerText(), lessons.basics.name)
+  assert.equal(await page.locator('.tr-caption').innerText(), cues('basics')[0].text)
+  await page.locator('#tr-input').fill('180')
+  assert.match(await page.locator('.tr-meter').last().innerText(), /100%/)
+  await open()
+  await page.locator('.actions .ghost').click()
+  assert.equal(new URL(page.url()).hash, '#industries')
+  const results = page.locator('#industry-list a:visible')
+  const search = page.getByRole('searchbox')
+  assert.equal(await results.count(), 6)
+  await page.getByRole('button', { name: 'All ' + industries.length + ' industries' }).click()
+  assert.equal(await results.count(), industries.length)
+  const directory = await results.evaluateAll((links) =>
+    Promise.all(
+      links.map(async (a) => {
+        const img = a.querySelector('img')
+        img.loading = 'eager'
+        await img.decode()
+        return [
+          a.href,
+          a.querySelector('h3').textContent,
+          a.querySelector('p').textContent,
+          a.querySelector('.scenario span').textContent,
+          a.querySelector('time').dateTime,
+          img.getAttribute('src'),
+          img.naturalWidth > 0,
+        ]
+      }),
+    ),
+  )
+  assert.deepEqual(
+    directory,
+    industries.map((id) => [
+      url + 'learn/#track=industry&lesson=' + id,
+      sectors[id].name,
+      cues(id)[0].text,
+      sectors[id].scenario,
+      'PT' + Math.ceil(cues(id).at(-1).end) + 'S',
+      'assets/industries/' + id + '.svg',
+      true,
+    ]),
+  )
+  for (const width of [320, 390, 768, 1061, 1440]) {
+    await page.setViewportSize({ width, height: 850 })
+    assert(
+      await results.evaluateAll((links) => links.every((a) => a.scrollWidth <= a.clientWidth)),
+      'Card overflow at ' + width,
+    )
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Featured' }).click()
+  for (const id of industries) {
+    await search.fill(sectors[id].name)
+    assert(await page.locator('#name-' + id).isVisible(), 'Missing search match for ' + id)
+  }
+  await search.fill('warehouse')
+  assert.equal(await results.count(), 1)
+  assert.equal(await results.locator('h3').innerText(), sectors.logistics.name)
+  await search.fill('nonexistent scenario')
+  assert.equal(await results.count(), 0)
+  assert.match(await page.locator('.result').innerText(), /No matches/)
+  await search.fill('scanner')
+  assert.equal(await results.count(), 1)
+  await results.press('Enter')
+  await page.waitForSelector('#tr-title')
+  assert.equal(await page.locator('#tr-title').innerText(), sectors.health.scenario)
+  assert.equal(await page.locator('.tr-caption').innerText(), cues('health')[0].text)
+  await page.goBack({ waitUntil: 'domcontentloaded' })
+  assert.equal(await search.inputValue(), 'scanner')
+  assert.equal(await results.count(), 1)
+  await page.locator('.topics').click()
+  await page.waitForSelector('.tr-entry')
+  assert.equal(await page.locator('.tr-entry').count(), topics.length - 1)
+  console.log('Fundamentals, industry icons and links, search, browser back and use cases passed.')
   for (const [scene, t, selector] of [
     ['film', 0, '#stage.webgl'],
     ['guide', 350, '.guide fieldset'],
@@ -87,7 +166,7 @@ try {
   ]) {
     await page.setViewportSize({ width: scene === 'guide' || scene === 'bench' ? 390 : 1366, height: 850 })
     await open()
-    if (scene === 'film') await page.getByRole('link', { name: 'Start learning' }).click()
+    if (scene === 'film') await page.getByRole('link', { name: '16-minute film' }).first().click()
     else {
       const panel = page.locator('[data-scene="' + scene + '"]')
       await panel.locator('summary').click()
