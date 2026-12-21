@@ -4,7 +4,7 @@
 
 How can two experiments look like coin tosses and then give opposite answers after the same final move? Start with a switch, learn how quantum interference works and use the idea to design a 3D-printed sensor arm.
 
-Press **Start learning**, then **Play**. Watch the 16-minute film or stop at a chapter to predict an outcome and get feedback. In the photon lab you can assemble a virtual experiment, calibrate the instruments and run a job. Everything runs on your phone or computer. You need no account or quantum hardware.
+Start with [a 36-second introduction](https://rmcveyhsawaknow.github.io/qbit-learning/learn/#track=foundation&lesson=basics) or [find your industry](https://rmcveyhsawaknow.github.io/qbit-learning/#industries). Select a lesson and press **Play**. In the [16-minute film](https://rmcveyhsawaknow.github.io/qbit-learning/learn/), stop at any chapter to predict an outcome and get feedback. In the photon lab you can assemble a virtual experiment, calibrate the instruments and run a job. Everything runs on your phone or computer. You need no account or quantum hardware.
 
 ## Pick a learning track
 

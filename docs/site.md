@@ -18,7 +18,9 @@ The build type-checks the project, embeds the lesson and audio in one offline HT
 npm run preview -- --outDir .cache/pages --host 127.0.0.1 --port 4494 --strictPort
 ```
 
-The browser check covers desktop and phone layouts, the mobile menu, command and gift copying, the download, social image, narration, quick check, sensor arm and lab. Run against the published site with the following command in a POSIX shell.
+The build generates the industry directory from the same catalog, narration and timings as the player. Each industry has its own SVG icon, opening line, duration and direct link. The page shows six examples first. **All 32 industries** opens the complete list, and search always covers every industry. Without JavaScript, the full directory remains visible.
+
+The browser check covers desktop and phone layouts, the mobile menu, the introduction, every industry icon and link, search and Back, the use cases, command and gift copying, the download, social image, narration, quick check, sensor arm and lab. Run against the published site with the following command in a POSIX shell.
 
 ```sh
 SITE_URL=https://rmcveyhsawaknow.github.io/qbit-learning/ npm run site:test
