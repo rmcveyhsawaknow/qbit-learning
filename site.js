@@ -45,11 +45,11 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     try {
       await navigator.clipboard.writeText(value)
       label.textContent = commands ? 'Copied' : 'Link copied'
-      document.querySelector('#feedback').textContent = commands ? 'Commands copied' : 'Gift link copied'
+      document.querySelector('#copy-status').textContent = commands ? 'Commands copied' : 'Gift link copied'
       clearTimeout(timer)
       timer = setTimeout(() => {
         label.textContent = initial
-        document.querySelector('#feedback').textContent = ''
+        document.querySelector('#copy-status').textContent = ''
       }, 2500)
     } catch {
       window.prompt(commands ? 'Copy both commands' : 'Copy this gift link', value)
