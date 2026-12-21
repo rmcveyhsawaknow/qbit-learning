@@ -26,6 +26,18 @@ The browser check covers desktop and phone layouts, the mobile menu, the introdu
 SITE_URL=https://rmcveyhsawaknow.github.io/qbit-learning/ npm run site:test
 ```
 
+## Public statistics
+
+[Public totals](https://rmcveyhsawaknow.github.io/qbit-learning/#usage) are available without signing in. A release build reads three totals from [Count API](https://countapi.mileshilliard.com/) and includes a dated snapshot in the static HTML. **Refresh totals** requests current values directly. Without a snapshot, use **View public totals**. A missing key before the first contribution counts as zero. Service failures leave published figures in place or show a dash. Offline access and the lesson do not depend on this provider.
+
+Counting is voluntary and starts off. The checkbox stores a single preference on this browser. Enabling it counts the welcome page once. Subsequent public page loads count once per document, including reloads. Opening a learning track in a loaded lesson does not count again. The third counter records clicks on the offline download. Repeated clicks count separately. Turning off the checkbox removes the preference and stops new contributions. Local servers, previews and the standalone app never increment the counters.
+
+An explicit refresh or an opted-in visit sends a fixed public counter key to the provider. The request omits credentials and referrer. Like any network service the provider receives the IP address and browser headers. We send no visitor identifiers, answers, page fragments, search text or experiment settings. No third-party script runs on the site.
+
+Totals begin with this feature. They exclude previous activity and people who leave counting off. They cannot measure unique people, learning outcomes or completed downloads. Anyone can modify the public counters and the provider may be unavailable. The figures are approximate. GitHub repository traffic is a separate metric.
+
+To reproduce a release snapshot locally, run `PUBLIC_COUNT_SNAPSHOT=1 npm run site:build` in a POSIX shell. This reads the existing counters without changing them. Ordinary local builds skip the request.
+
 ## Automatic releases
 
 Merging a pull request into `main` publishes the update at the [existing address](https://rmcveyhsawaknow.github.io/qbit-learning/). Follow **Test and release GitHub Pages** in [Actions](https://github.com/rmcveyhsawaknow/qbit-learning/actions/workflows/pages.yml).

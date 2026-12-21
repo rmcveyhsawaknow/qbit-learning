@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import { preview } from 'vite'
+import { checkCommunity } from './community.mjs'
 import { cues, industries, lessons, sectors, topics } from '../src/tracks/catalog.ts'
 
 const canonical = 'https://rmcveyhsawaknow.github.io/qbit-learning/'
@@ -198,6 +199,7 @@ try {
     console.log(scene + ' opened at ' + t + ' s')
   }
   assert.deepEqual(issues, [])
+  await checkCommunity(browser)
 } finally {
   await browser.close()
   await server?.close()

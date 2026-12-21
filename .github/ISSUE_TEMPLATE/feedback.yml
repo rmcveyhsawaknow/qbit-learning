@@ -1,0 +1,50 @@
+name: Site feedback or question
+description: Ask about a lesson, suggest a change or report something that went wrong.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve From Qubit to Part. You can ask a question even if you are just getting started.
+        This is a public issue. Leave out personal information, private work data and credentials. Crop screenshots before attaching them.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What would you like to share?
+      options:
+        - A question
+        - Feedback or an idea
+        - A problem with the site
+        - A correction to a lesson or calculation
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where were you?
+      options:
+        - Welcome page or public statistics
+        - Fundamentals or interactive film
+        - Industry example or use case
+        - Photon lab
+        - Offline edition or local setup
+        - General question or another area
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Lesson, timestamp or public page link
+      description: A starting point helps us follow along. Leave this blank for a general question.
+      placeholder: "For example, Healthcare — Scanner bookings, or 05:20 in the film"
+  - type: textarea
+    id: message
+    attributes:
+      label: Your question or feedback
+      description: What would you like to understand or change? If something broke, describe what you tried, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device, if relevant
+      placeholder: Safari on iPhone
