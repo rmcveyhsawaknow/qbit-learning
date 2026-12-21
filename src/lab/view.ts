@@ -101,7 +101,12 @@ function jobForm(job: Job) {
        ) +
        select('shortfall', 'Shortfall (mm)', job.shortfall, [0, 0.05, 0.1, 0.2, 0.5, 1, 1.2]) +
        select('sign', 'Trial tilt', job.sign, [1, -1], ['As fitted', 'Reverse sign'])
-     : select('phase', 'Phase (degrees)', job.phase, [0, 5, 10, 20, 30, 45, 90, 135, 180, 270, 360])
+     : select(
+         'phase',
+         'Phase (degrees)',
+         job.phase,
+         [...new Set([0, 5, 10, 20, 30, 45, 90, 135, 180, 270, 360, job.phase])].sort((a, b) => a - b),
+       )
  }
  ${select('basis', 'Readout', job.basis, ['both', 'Z', 'X'], ['Z and X', 'Z only', 'X only'])}
  ${select('shots', 'Shots per basis', job.shots, [64, 512, 4096])}

@@ -1,5 +1,6 @@
 import { beats, atTime } from './script'
 import { duration } from './clock'
+export type SpokenCue = { at: number; end: number; text: string }
 export class Narrator {
   enabled = true
   private synth = window.speechSynthesis
@@ -36,8 +37,8 @@ export class Narrator {
     this.cancel()
     this.failed = false
   }
-  tick(t: number, rate: number) {
-    const b = atTime(t)
+  tick(t: number, rate: number, cue?: SpokenCue) {
+    const b = cue ?? atTime(t)
     if (this.previous === b.at) return
     if (this.speaking) {
       this.cancel()
@@ -47,7 +48,7 @@ export class Narrator {
     this.previous = b.at
     if (this.status(rate) || !this.enabled || !this.voice) return
     const words = b.text.split(' '),
-      end = beats[beats.indexOf(b) + 1]?.at ?? duration
+      end = cue?.end ?? beats[beats.indexOf(atTime(t)) + 1]?.at ?? duration
     const first = t - b.at < 0.5 ? 0 : Math.floor(((t - b.at) / (end - b.at)) * words.length)
     if (end - t < 0.45) return
     const u = new SpeechSynthesisUtterance(words.slice(first).join(' '))

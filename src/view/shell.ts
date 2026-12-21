@@ -10,7 +10,7 @@ const jump = (id: string, k: Icon) =>
   )
 export const shell = `
 <header>
- <div class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">From Qubit to Part</div>
+ <button class="brand" data-do="tracks" aria-label="Choose a learning track" aria-haspopup="dialog"><img src="${import.meta.env.BASE_URL}mark.svg" alt=""><span>From Qubit to Part<small>Learning tracks ${icon('ChevronRight')}</small></span></button>
  <nav class="depth" aria-label="Lesson depth">
  ${btn('story', 'Story', icon('BookOpen') + 'Story', 'aria-pressed="true"')}${btn('math', 'Math', icon('Sigma') + 'Math')}${btn('code', 'Code', icon('CodeXml') + 'Code')}
   ${btn('guide', 'Guide', icon('GraduationCap') + 'Guide')}</nav>

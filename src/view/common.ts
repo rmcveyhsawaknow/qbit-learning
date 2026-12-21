@@ -31,9 +31,11 @@ import {
   ArrowRight,
   ChevronsRight,
   GraduationCap,
+  Check,
   FlaskConical,
 } from 'lucide'
 const icons = {
+  Check,
   Play,
   Pause,
   SkipBack,

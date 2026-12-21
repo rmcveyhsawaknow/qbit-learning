@@ -1,0 +1,128 @@
+name: Test and release GitHub Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never interrupt a publication. New pushes can replace an older queued build.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test the app and build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install the project's Chromium version
+        run: |
+          npx playwright install --with-deps chromium
+          browser=$(node -p "require('playwright').chromium.executablePath()")
+          echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+      - run: npm test
+      - run: npm run e2e
+      - run: npm run site:build
+      - name: Test the offline download and the Pages build
+        run: |
+          node browser/offline.mjs
+          npm run site:test
+      - name: Save the tested site for release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-site
+          path: .cache/pages/qbit-learning/
+          include-hidden-files: true # .nojekyll
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    name: Publish and verify GitHub Pages
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tested-site
+          path: site
+          digest-mismatch: error
+      - name: Publish the tested files only if main still points to this commit
+        id: publish
+        working-directory: published
+        run: |
+          set -euo pipefail
+          test -f ../site/.nojekyll
+          for path in index.html learn/index.html style.css site.js holiday.jpg from-qubit-to-part.html; do
+            test -s "../site/$path"
+          done
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "::notice::A newer commit is on main. Skipping this release."
+            exit 0
+          fi
+          # This checkout contains only the generated site. Remove stale bundles.
+          git rm --quiet -r -- .
+          cp -R ../site/. ./
+          echo "$GITHUB_SHA" > revision.txt
+          git add --all
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Request a Pages build for the configured publishing branch
+        if: steps.publish.outputs.revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A push using GITHUB_TOKEN does not trigger a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the public revision, website, lesson and download
+        if: steps.publish.outputs.revision
+        working-directory: published
+        env:
+          SITE_URL: https://rmcveyhsawaknow.github.io/qbit-learning/
+          PUBLISHED_COMMIT: ${{ steps.publish.outputs.revision }}
+        run: |
+          set -euo pipefail
+          check_file() {
+            curl --fail --silent --show-error --max-time 60 \
+              "${SITE_URL}$1?release=${GITHUB_SHA}&attempt=${attempt}" | cmp --silent "$1" -
+          }
+          for attempt in {1..40}; do
+            if check_file revision.txt && check_file index.html && check_file learn/index.html &&
+               check_file style.css && check_file site.js &&
+               check_file holiday.jpg && check_file from-qubit-to-part.html; then
+              echo "Verified [GitHub Pages](${SITE_URL}) at ${GITHUB_SHA} (gh-pages ${PUBLISHED_COMMIT})." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The public site did not match the tested release within ten minutes."
+          exit 1

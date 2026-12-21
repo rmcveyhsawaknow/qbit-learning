@@ -37,15 +37,13 @@ try {
     )
   await progress(0.1)
   const check = async () =>
-    p
-      .locator('#narration')
-      .evaluate((a) => ({
-        playing: !a.paused,
-        t: a.currentTime,
-        error: a.error?.message,
-        duration: a.duration,
-        caption: document.getElementById('sound-status').textContent,
-      }))
+    p.locator('#narration').evaluate((a) => ({
+      playing: !a.paused,
+      t: a.currentTime,
+      error: a.error?.message,
+      duration: a.duration,
+      caption: document.getElementById('sound-status').textContent,
+    }))
   const first = await check()
   console.log('first', first)
   await p.locator('#timeline').fill('740')
@@ -73,8 +71,35 @@ try {
   await act('run')
   assert.match(await p.locator('#workshop').innerText(), /1.101414 mm/)
   await act('close')
+  await button('tracks').tap()
+  const tr = async (name) =>
+    p
+      .locator('[data-tr="' + name + '"]')
+      .first()
+      .tap()
+  await tr('industry')
+  await p.locator('#tracks input[type=search]').fill('health')
+  // WebKit can wait for a tap before decoding metadata. Wait for the actual
+  // local source, then verify playback at the selected industry's offset.
+  await p.waitForFunction(() => document.querySelector('#track-audio').src.startsWith('blob:'))
+  await tr('open-health')
+  await p.waitForFunction(() => {
+    const a = document.querySelector('#track-audio')
+    return a.readyState >= 2 && !a.paused && !a.seeking && a.currentTime > 0
+  })
+  await p.locator('#tr-input').fill('90')
+  assert.equal(await p.locator('.tr-numbers strong').innerText(), '100%')
+  await tr('right')
+  await tr('home')
+  await tr('use-case')
+  await tr('open-audit')
+  await p.locator('#tr-input').fill('50')
+  await tr('lab')
+  assert.equal(await p.locator('#opt-position').inputValue(), '0.5')
+  assert.equal(await p.locator('#opt-layers').inputValue(), '25')
+  await act('close')
   assert.deepEqual(errors, [])
-  console.log('WebKit completed the touch guide, calibration and arm job.')
+  console.log('WebKit completed the touch guide, calibration, arm job and industry lesson.')
   assert(
     first.playing && first.t > 0 && seek.playing && seek.t >= 740,
     'Recording playback or seeking failed',

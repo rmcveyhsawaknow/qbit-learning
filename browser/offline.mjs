@@ -52,9 +52,20 @@ try {
   await p.locator('#opt-layers').selectOption('31')
   await action('run')
   assert.match(await p.locator('#workshop').innerText(), /1.101414 mm/)
+  await action('close')
+  await p.locator('[data-do=tracks]').click()
+  await p.locator('[data-tr=industry]').click()
+  await p.locator('[data-tr=open-banking]').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('#track-audio')
+    return a.readyState >= 2 && !a.paused && a.currentTime > 0
+  })
+  await p.locator('#tr-input').fill('5')
+  assert.match(await p.locator('.tr-numbers').innerText(), /\$600 average/)
+  await p.locator('[data-tr=close]').click()
   assert.deepEqual(issues, [])
   console.log(
-    'Offline HTML rendered with WebGL2, audio, fonts, math and the photon lab. No network requests or browser errors.',
+    'Offline HTML rendered with WebGL2, audio, fonts, math, learning tracks and the photon lab. No network requests or browser errors.',
   )
 } finally {
   await browser.close()
