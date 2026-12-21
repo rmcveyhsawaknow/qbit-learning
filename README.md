@@ -1,6 +1,8 @@
 # From Qubit to Part
 
-[**Start learning for free**](https://rmcveyhsawaknow.github.io/qbit-learning/) · [Open the photon lab](https://rmcveyhsawaknow.github.io/qbit-learning/learn/#t=730&view=lab) · [Download the offline lesson](https://rmcveyhsawaknow.github.io/qbit-learning/from-qubit-to-part.html)
+Learn quantum computing for free with a 16-minute interactive film, seven simulations, examples from 32 industries and a virtual photon lab.
+
+[**Welcome page**](https://rmcveyhsawaknow.github.io/qbit-learning/) · [Play the film](https://rmcveyhsawaknow.github.io/qbit-learning/learn/) · [Use cases](https://rmcveyhsawaknow.github.io/qbit-learning/learn/#track=use-case) · [Industry examples](https://rmcveyhsawaknow.github.io/qbit-learning/#industries) · [Photon lab](https://rmcveyhsawaknow.github.io/qbit-learning/learn/#t=730&view=lab) · [Download](https://rmcveyhsawaknow.github.io/qbit-learning/from-qubit-to-part.html)
 
 How can two experiments look like coin tosses and then give opposite answers after the same final move? Start with a switch, learn how quantum interference works and use the idea to design a 3D-printed sensor arm.
 
@@ -17,6 +19,18 @@ Use **Learning tracks** under the title or press **T**. The film pauses while yo
 Pick a lesson to start. Drag its input to pause and experiment, then press Play to return to the guided example. Open the transcript to jump between scenes. A quick check gives feedback and saves completion in this browser. Compatible lessons can send the current phase, layer count or load position to the photon lab.
 
 To share a particular lesson, copy the address from the browser while it is open. A direct link such as `#track=industry&lesson=health` opens paused. Use `#track=all` to open the chooser. See [how to add an example](docs/tracks.md).
+
+## Usage and feedback
+
+[Public usage statistics](https://rmcveyhsawaknow.github.io/qbit-learning/#usage) show voluntary counts of welcome-page loads, lesson loads and clicks on the offline download. No account or participation is required to read them. Counting is off by default. [How it works](docs/site.md#public-statistics) explains the external counter, limitations and privacy choices.
+
+Have a question, suggestion or correction? Follow the [quick feedback guide](https://rmcveyhsawaknow.github.io/qbit-learning/#feedback), check [existing issues](https://github.com/rmcveyhsawaknow/qbit-learning/issues) and [open the feedback form](https://github.com/rmcveyhsawaknow/qbit-learning/issues/new?template=feedback.yml). A lesson name, timestamp and brief description help us follow along. GitHub issues are public. Remove private details before submitting.
+
+## Collaborate and reuse
+
+Contributions are welcome. Start with an issue or fork the project, make a focused change on a branch, run the [checks](#check-and-build) and open a pull request to `main`. Include what changed and how you checked it. For visual work, a phone screenshot helps. The repository owner reviews changes. See the [maintainer setup](docs/maintenance.md) for review enforcement.
+
+The original project files are available under the [MIT License](LICENSE). You can use, modify, share and sell copies while retaining the copyright and permission notices. Dependencies, fonts, icons and marks keep their own terms. See [third-party notices](public/THIRD-PARTY-NOTICES.txt), [site credits](docs/site.md#artwork-and-credits) and [narration credits](docs/audio.md).
 
 ## Single-file edition
 

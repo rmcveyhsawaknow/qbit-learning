@@ -86,7 +86,8 @@ const help =
   ]
     .map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>')
     .join('') +
-  '</dl><p>Drag the model in Explore to orbit. Use Tab to move between controls. Focused inputs use their own keys.</p>'
+  '</dl><p>Drag the model in Explore to orbit. Use Tab to move between controls. Focused inputs use their own keys.</p>' +
+  '<p><a href="https://rmcveyhsawaknow.github.io/qbit-learning/#feedback" target="_blank" rel="noopener noreferrer">Give feedback or ask a question</a> · <a href="https://rmcveyhsawaknow.github.io/qbit-learning/#usage" target="_blank" rel="noopener noreferrer">Public usage totals</a></p>'
 function remember() {
   try {
     localStorage.setItem(resumeKey, String(clock.t))

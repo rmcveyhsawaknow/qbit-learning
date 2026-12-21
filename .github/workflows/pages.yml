@@ -37,6 +37,8 @@ jobs:
       - run: npm test
       - run: npm run e2e
       - run: npm run site:build
+        env:
+          PUBLIC_COUNT_SNAPSHOT: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
       - name: Test the offline download and the Pages build
         run: |
           node browser/offline.mjs
@@ -76,7 +78,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f ../site/.nojekyll
-          for path in index.html learn/index.html style.css site.js holiday.jpg from-qubit-to-part.html; do
+          for path in index.html learn/index.html style.css site.js usage.js counters.js LICENSE.txt holiday.jpg from-qubit-to-part.html; do
             test -s "../site/$path"
           done
           current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
@@ -118,6 +120,7 @@ jobs:
           for attempt in {1..40}; do
             if check_file revision.txt && check_file index.html && check_file learn/index.html &&
                check_file style.css && check_file site.js &&
+               check_file usage.js && check_file counters.js && check_file LICENSE.txt &&
                check_file holiday.jpg && check_file from-qubit-to-part.html; then
               echo "Verified [GitHub Pages](${SITE_URL}) at ${GITHUB_SHA} (gh-pages ${PUBLISHED_COMMIT})." >> "$GITHUB_STEP_SUMMARY"
               exit 0

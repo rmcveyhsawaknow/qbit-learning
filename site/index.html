@@ -22,6 +22,7 @@
   <link rel="preload" href="assets/globe.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script type="module" src="usage.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">Skip to the lesson</a>
@@ -31,6 +32,7 @@
     <a href="#inside">Fundamentals</a>
     <a href="#industries">Industries</a>
     <a href="#quick-start">Quick start</a>
+    <a href="#community">Stats &amp; feedback</a>
     <a href="https://github.com/rmcveyhsawaknow/qbit-learning" class="github"><img src="assets/github.svg" alt="" width="19" height="19">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
   </nav>
   <button type="button" class="menu" aria-label="Open navigation" aria-expanded="false" hidden><svg aria-hidden="true"><use href="assets/icons.svg#Menu"/></svg></button>
@@ -141,6 +143,42 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort</code></pre><button typ
       </div>
     </div>
   </section>
+  <section id="community" aria-label="Usage and feedback">
+    <div class="wrap community">
+      <section id="usage" aria-labelledby="usage-title">
+        <div class="label">Public statistics</div>
+        <h2 id="usage-title">How often is it used?</h2>
+        <p>Anyone can see these totals. They include visits from people who choose to be counted. Repeat visits count again.</p>
+        <dl class="totals">
+          <div><dt>Welcome views</dt><dd data-count="welcome">—</dd></div>
+          <div><dt>Lesson views</dt><dd data-count="lesson">—</dd></div>
+          <div><dt>Download clicks</dt><dd data-count="download">—</dd></div>
+        </dl>
+        <button class="pill ghost" type="button" id="read-counts" hidden>View public totals <svg aria-hidden="true"><use href="assets/icons.svg#ArrowDown"/></svg></button>
+        <p class="note" id="read-status" role="status"></p>
+        <label class="consent" hidden><input type="checkbox" id="count-me" aria-describedby="privacy">Include my activity on this browser</label>
+        <p class="note" id="save-status" role="status"></p>
+        <p class="note" id="privacy">Requesting live totals or enabling counting contacts <a href="https://countapi.mileshilliard.com/" rel="noreferrer">Count API</a>, which receives your IP address and standard browser headers. We send only a counter name, with no answers, search terms or visitor ID.</p>
+        <details class="method">
+          <summary>How counting works</summary>
+          <p>Counting is off by default. Turning it on counts this page once and saves your choice here. Turn it off to stop future counts. The public site counts page loads and clicks on the offline download. Changing a chapter or using the downloaded lesson adds nothing.</p>
+          <p>These totals cannot tell us how many people learned, completed a lesson or finished a download. The counters are public and can be edited by others. Treat them as estimates.</p>
+          <p>Read the raw numbers for <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.welcome" rel="noreferrer">welcome views</a>, <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.lesson" rel="noreferrer">lesson views</a> and <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.download" rel="noreferrer">download clicks</a>. A counter appears after its first contribution.</p>
+        </details>
+      </section>
+      <section id="feedback" aria-labelledby="feedback-title">
+        <div class="label">Feedback &amp; questions</div>
+        <h2 id="feedback-title">What made you curious?</h2>
+        <p>Ask about a result, suggest an example or tell us where you got stuck. No coding experience required.</p>
+        <ol>
+          <li><strong>Find the moment.</strong> Note the lesson, timestamp or link. Check <a href="https://github.com/rmcveyhsawaknow/qbit-learning/issues">existing issues</a> for an answer.</li>
+          <li><strong>Open the form.</strong> Sign in to GitHub and choose a topic. Describe your question or what you expected to happen.</li>
+          <li><strong>Review and submit.</strong> Issues are public. Remove personal details and private work data, including anything visible in screenshots.</li>
+        </ol>
+        <a class="pill red" href="https://github.com/rmcveyhsawaknow/qbit-learning/issues/new?template=feedback.yml">Ask a question or give feedback <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
+      </section>
+    </div>
+  </section>
   <section id="gift" aria-labelledby="gift-title">
     <div class="wrap">
       <div class="flourish" aria-hidden="true"><i></i></div>
@@ -153,7 +191,10 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort</code></pre><button typ
 <footer><div class="wrap">
   <a class="brand" href="#top"><img src="assets/icon.svg" width="35" height="35" alt="">Qubit Learning</a>
   <a href="https://github.com/rmcveyhsawaknow/qbit-learning">Source on GitHub <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
+  <a href="#usage">Public stats</a>
+  <a href="#feedback">Feedback</a>
+  <a href="LICENSE.txt">MIT license</a>
   <a href="#top">Back to top <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUp"/></svg></a>
 </div></footer>
-<div class="sr" id="feedback" role="status"></div>
+<div class="sr" id="copy-status" role="status"></div>
 </body></html>

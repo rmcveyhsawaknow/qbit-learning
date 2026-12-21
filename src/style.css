@@ -1786,3 +1786,8 @@ summary {
     min-width: 32px;
   }
 }
+
+#panel a {
+  color: var(--lav);
+  text-underline-offset: 3px;
+}
