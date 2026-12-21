@@ -440,3 +440,21 @@
     padding-inline: 4px;
   }
 }
+
+@media (max-width: 550px) {
+  .lab-head small {
+    display: none;
+  }
+  .lab-head h2 {
+    font-size: 18px;
+  }
+  .lab-head .voice-menu select {
+    margin-left: 0;
+  }
+}
+@media (max-width: 395px) {
+  .lab-head [data-action='reset'] {
+    font-size: 0;
+    gap: 0;
+  }
+}

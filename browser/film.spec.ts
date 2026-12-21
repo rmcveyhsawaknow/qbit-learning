@@ -23,6 +23,8 @@ const click = (p: Page, id: string) =>
 const snapshot = (p: Page) =>
   p.evaluate(() => ['h1', '#caption', '#labels', 'canvas'].map((q) => document.querySelector(q)!.outerHTML))
 test('one Play through the entire WebGL film with deterministic seeks', async ({ page }) => {
+  // A virtual browser clock cannot fast-forward a native MP3 decoder.
+  await page.addInitScript(() => localStorage.setItem('qubit-part.voice.v1', 'silent'))
   await page.clock.install({ time: new Date('2026-02-01T12:00:00Z') })
   await page.clock.pauseAt(new Date('2026-02-01T12:01:00Z'))
   await open(page)
@@ -229,6 +231,8 @@ test('recorded narration follows playback without an installed voice', async ({ 
 })
 
 test('guided playback pauses for a check and returns to hands-free mode', async ({ page }) => {
+  // A virtual browser clock cannot fast-forward a native MP3 decoder.
+  await page.addInitScript(() => localStorage.setItem('qubit-part.voice.v1', 'silent'))
   await page.clock.install({ time: new Date('2026-02-01T12:00:00Z') })
   await page.clock.pauseAt(new Date('2026-02-01T12:01:00Z'))
   await page.setViewportSize({ width: 375, height: 812 })

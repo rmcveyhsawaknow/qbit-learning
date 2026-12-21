@@ -52,9 +52,8 @@ try {
   saved = Number(localStorage.getItem(resumeKey)) || 0
 } catch {}
 const voice = new Soundtrack(() => {
-  if (voice.status(clock.rate)) cc = true
   state = ''
-  paint()
+  paint(true)
 })
 const stage = new Stage(canvas, () => paint(true))
 let frame = snapshot(authored(0))
@@ -159,7 +158,7 @@ function paint(force = false) {
     clock.playing,
     clock.rate,
     cc,
-    voice.enabled,
+    voice.selected,
     voice.status(clock.rate),
     !!lab,
     mode,
@@ -174,11 +173,15 @@ function paint(force = false) {
     play.innerHTML = icon(clock.playing ? 'Pause' : t === 960 ? 'RotateCcw' : 'Play')
     play.title = clock.playing ? 'Pause' : t === 960 ? 'Replay film' : 'Play'
     play.setAttribute('aria-label', play.title)
-    $('#caption').textContent = cc ? b.text : ''
-    $('#sound-status').textContent = voice.status(clock.rate)
-    setStatus('cc', cc)
+    const status = voice.status(clock.rate)
+    const captionsOnly = !voice.enabled || !!status
+    $('#caption').textContent = cc || captionsOnly ? b.text : ''
+    $('#sound-status').textContent = status
+    setStatus('cc', cc || captionsOnly)
+    $<HTMLButtonElement>('[data-do=cc]').disabled = captionsOnly
     setStatus('voice', voice.enabled)
-    $<HTMLSelectElement>('#voice-choice').value = voice.selected
+    for (const menu of document.querySelectorAll<HTMLSelectElement>('[data-narration]'))
+      menu.value = voice.selected
     $('[data-do="voice"]').innerHTML = icon(voice.enabled ? 'Volume2' : 'VolumeX')
     $('#finish').innerHTML =
       t === 960
@@ -264,7 +267,7 @@ function paint(force = false) {
 function loop() {
   raf = 0
   const end = chapters[chapterAt(clock.t) + 1]?.start ?? 960
-  clock.tick()
+  voice.advance(clock)
   if (guide.auto && clock.t >= end) {
     clock.playing = false
     clock.seek(end === 960 ? end : end - 0.01)
@@ -661,10 +664,10 @@ function action(d: string) {
       break
     case 'voice':
       voice.enabled = !voice.enabled
-      if (voice.status(clock.rate)) cc = true
       paint(true)
       break
     case 'cc':
+      if (!voice.enabled || voice.status(clock.rate)) break
       cc = !cc
       paint(true)
       break
@@ -809,12 +812,10 @@ document.addEventListener('change', (event) => {
   if (el.closest('.speed')) {
     clock.setRate(+el.value)
     voice.reset()
-    if (voice.status(clock.rate)) cc = true
     $('.speed span').textContent = el.value + '×'
     paint(true)
-  } else if (el.id === 'voice-choice') {
+  } else if (el.hasAttribute('data-narration')) {
     voice.choose(el.value as typeof voice.selected)
-    if (!voice.enabled || voice.status(clock.rate)) cc = true
     paint(true)
   } else if (el.id === 'source') {
     source = el.value

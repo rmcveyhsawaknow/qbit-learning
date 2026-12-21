@@ -3,6 +3,8 @@
 import json
 from narrate import (
     CACHE,
+    MALE,
+    SUFFIX,
     ROOT,
     STYLE,
     RATE,
@@ -24,6 +26,9 @@ ort.disable_telemetry_events()
 opt = ort.SessionOptions()
 opt.intra_op_num_threads = int(os.getenv("VOICE_THREADS", "2"))
 opt.inter_op_num_threads = 1
+# Both voices must play against the same authored cue and seek boundaries.
+timing_file = ROOT / "src/tracks/times.json"
+shared = json.loads(timing_file.read_text()) if MALE else None
 model = None
 audio = []
 timings = {}
@@ -47,7 +52,7 @@ for topic, sentences in json.loads(source.read_text()).items():
             assert sr == RATE
             np.save(path, signal)
         signal = np.load(path)
-        duration = np.ceil((len(signal) / RATE + 0.85) * 10) / 10
+        duration = shared[topic][i][1] if shared else np.ceil((len(signal) / RATE + 0.85) * 10) / 10
         speech = fit(signal, duration)
         track = np.zeros(round(duration * RATE), dtype=np.float32)
         track[2880 : 2880 + len(speech)] = speech
@@ -75,9 +80,12 @@ subprocess.run(
         "libmp3lame",
         "-b:a",
         "64k",
-        str(ROOT / "src/assets/tracks.mp3"),
+        str(ROOT / f"src/assets/tracks{SUFFIX}.mp3"),
     ],
     input=pcm(np.concatenate(audio)),
     check=True,
 )
-(ROOT / "src/tracks/times.json").write_text(json.dumps(timings, indent=2) + "\n")
+if shared:
+    assert shared == timings
+else:
+    timing_file.write_text(json.dumps(timings, indent=2) + "\n")

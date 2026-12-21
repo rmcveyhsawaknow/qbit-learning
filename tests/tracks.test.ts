@@ -19,7 +19,10 @@ describe('recorded learning tracks', () => {
       }
     }
     // Constant-rate 64 kbps mono narration, including ID3 and MP3 padding.
-    expect(Math.abs(readFileSync('src/assets/tracks.mp3').length / 8000 - end)).toBeLessThan(0.4)
+    for (const suffix of ['', '-male']) {
+      const recording = readFileSync('src/assets/tracks' + suffix + '.mp3')
+      expect(Math.abs(recording.length / 8000 - end)).toBeLessThan(0.4)
+    }
     expect(industries.length).toBe(32)
     for (const key of [...topics, ...industries]) {
       const lines = cues(key)

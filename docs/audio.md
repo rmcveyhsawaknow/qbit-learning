@@ -1,17 +1,36 @@
 # Listening guide
 
-Calm voice uses a locally synthesized American English performance of the 113 film cues. The player makes one local MP3 request and seeks within a Blob, including on basic preview servers without byte ranges. The standalone HTML embeds the recording. The lesson clock continues if audio is unavailable. No text leaves the browser for speech.
+Choose a voice in the film controls or at the top of Learning tracks or the photon lab. The setting applies to the film and all lessons. The hands-on lab stays quiet. The browser saves the selection and last audible voice on this device when storage is available.
 
-For a listening check on an iPhone, use the phone speaker and then headphones. Tap Play. Listen for the pause after “off or on.” Scrub to 05:20 for the interfering arrows and 12:10 for the signed comparison. Listen for clipped words or distracting jumps in loudness. Pause, change the voice, and replay the beat. Try 0.75×, 1×, 2× and 4×. Confirm the last switches to captions. Lock the screen and return. If iOS suspended audio, pause and press Play to reauthorize it.
+- **Calm female** and **Calm male** are locally synthesized American English recordings. The two performances share every cue boundary. Both are included in the standalone download.
+- **System voice** uses a local English speech voice. Captions take over if there is no such voice, speech falls behind or speed exceeds 1.5×.
+- **Captions only** keeps the text visible and silences narration. Press the speaker button to restore the previous voice. At 4× all modes use captions.
 
-## Regenerate the track
+## Continuous playback
 
-Only authors changing the spoken script need these optional tools. Install Python 3.11, FFmpeg and kokoro-onnx 0.6.1 in an isolated environment. Put kokoro-v1.0.int8.onnx and voices-v1.0.bin from [the upstream release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a cache directory outside the repository. Run `npm run transcript` and then `python3 scripts/narrate.py /path/to/cache`. The script caches phrases, expands pronounced symbols, adjusts only lines that overrun their cue, normalizes levels and encodes a single track. Review the result before committing it.
+One media element serves both the film and short lessons. A tap starts the selected recording immediately, including when the browser has deferred loading metadata. In recorded mode the lesson reads its time from the audio. A slow frame, a buffering pause or a change of caption cannot trigger a corrective seek. If playback fails or stops advancing for eight seconds, the lesson continues with captions. Pause and press Play to retry.
 
-Speech was generated locally with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), using the stock af_heart voice. The app ships only the audio output. Neither model weights nor synthesis dependencies are required to play the film.
+The 16-minute film contains 113 cues. The short lesson recording contains 104 cues. An industry lesson joins its introduction to a shared five-cue demonstration and its own conclusion. The player seeks at these edits and on explicit navigation. If a preview server cannot serve byte ranges, the player loads a seekable copy in the same format as the offline edition. The film retains its own time while the lesson selector is open.
 
-## Short lessons and industry voiceovers
+## iPhone listening check
 
-The learning tracks use the same local voice, speaking pace, normalization and limiter as the full film. The separate 64 kbps mono file contains 104 cues. The browser fetches it on opening the chooser. The offline edition embeds both recordings. Each industry plays its own introduction, a shared five-cue demonstration and its own closing comparison. The original film has a separate clock and retains its playhead while the chooser is open.
+1. Open the app in Safari, tap Play once and listen through “Now watch two runs.” Check that words continue through the caption change without skipping or repeating. Try the phone speaker and headphones.
+2. Switch between both calm voices during playback. Scrub to 05:20 and 12:10, pause and replay a beat. Try 0.75×, 1×, 2× and 4×. Confirm the last switches to captions.
+3. Open Learning tracks, choose Healthcare under Industries and listen from the hospital introduction into the shared example. Change voices and return to the film. Check that the voice persists after a reload.
+4. Lock and unlock the phone. If iOS suspended playback, pause and press Play to reauthorize it.
 
-After editing `src/tracks/script.json`, run `python3 scripts/track_audio.py /path/to/cache` using the same model files as above. Commit the updated `src/assets/tracks.mp3` and `src/tracks/times.json` together. Read [the authoring notes](tracks.md) for the timing and validation steps.
+## Regenerate the recordings
+
+Only authors editing spoken text need these tools. Install Python 3.11 or 3.12, FFmpeg and kokoro-onnx 0.6.1 in an isolated environment. Put `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from the [upstream release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in a cache directory outside the repository.
+
+```sh
+npm run transcript
+python3 scripts/narrate.py /path/to/cache
+python3 scripts/narrate.py /path/to/cache --male
+python3 scripts/track_audio.py /path/to/cache
+python3 scripts/track_audio.py /path/to/cache --male
+```
+
+The scripts expand pronounced symbols, cache phrases, adjust lines that overrun a cue and normalize levels. The first short lesson pass writes `src/tracks/times.json`. The male pass uses those exact timings. Review both performances and commit the matching MP3s and timestamps together. See [track authoring notes](tracks.md).
+
+The voices use [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) with the stock `af_heart` and `am_michael` voices. The app ships only the rendered audio. No model installation or external speech service is needed.

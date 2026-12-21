@@ -25,6 +25,11 @@ try {
   await p.screenshot({ path: 'offline/opening.png' })
   await p.getByRole('button', { name: 'Play', exact: true }).click()
   await p.waitForFunction(() => document.querySelector('#narration').currentTime > 0.15)
+  await p.locator('#voice-choice').selectOption('male')
+  await p.waitForFunction(() => {
+    const a = document.querySelector('#narration')
+    return a.readyState >= 2 && !a.paused && !a.seeking && a.currentTime > 0.5
+  })
   await p.getByRole('button', { name: 'Pause', exact: true }).click()
   const timeline = p.locator('#timeline')
   assert(Number(await timeline.inputValue()) > 0)
@@ -59,6 +64,12 @@ try {
   await p.waitForFunction(() => {
     const a = document.querySelector('#track-audio')
     return a.readyState >= 2 && !a.paused && a.currentTime > 0
+  })
+  assert.equal(await p.locator('#tr-voice').inputValue(), 'male')
+  await p.locator('#tr-voice').selectOption('studio')
+  await p.waitForFunction(() => {
+    const a = document.querySelector('#track-audio')
+    return a.readyState >= 2 && !a.paused && !a.seeking && a.currentTime > 0
   })
   await p.locator('#tr-input').fill('5')
   assert.match(await p.locator('.tr-numbers').innerText(), /\$600 average/)
