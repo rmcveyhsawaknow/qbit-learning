@@ -17,10 +17,18 @@ it('uses one project description and links the repository to the public app', ()
   expect(read('.github/ISSUE_TEMPLATE/feedback.yml')).toContain('name: Site feedback or question')
 })
 
-it('proposes an owner review for every main change with no bypass or release branch restriction', () => {
+it('limits the main review bypass to the repository owner merging via a pull request', () => {
   const config = JSON.parse(read('.github/main-review.json'))
   expect(config.enforcement).toBe('active')
-  expect(config.bypass_actors).toEqual([])
+  expect(config.target).toBe('branch')
+  expect(config.bypass_actors).toEqual([
+    { actor_type: 'User', actor_id: 103210543, bypass_mode: 'pull_request' },
+  ])
+  expect(config.rules.map((r: { type: string }) => r.type).sort()).toEqual([
+    'deletion',
+    'non_fast_forward',
+    'pull_request',
+  ])
   expect(config.conditions.ref_name).toEqual({ include: ['refs/heads/main'], exclude: [] })
   expect(config.rules).toContainEqual(
     expect.objectContaining({

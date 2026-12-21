@@ -28,7 +28,7 @@ Have a question, suggestion or correction? Follow the [quick feedback guide](htt
 
 ## Collaborate and reuse
 
-Contributions are welcome. Start with an issue or fork the project, make a focused change on a branch, run the [checks](#check-and-build) and open a pull request to `main`. Include what changed and how you checked it. For visual work, a phone screenshot helps. The repository owner reviews changes. See the [maintainer setup](docs/maintenance.md) for review enforcement.
+Contributions are welcome. Start with an issue or fork the project, make a focused change on a branch, run the [checks](#check-and-build) and open a pull request to `main`. Include what changed and how you checked it. For visual work, a phone screenshot helps. Ask `@rmcveyhsawaknow` to review your pull request. The [review policy](docs/maintenance.md) gives only the owner a bypass when merging through a pull request.
 
 The original project files are available under the [MIT License](LICENSE). You can use, modify, share and sell copies while retaining the copyright and permission notices. Dependencies, fonts, icons and marks keep their own terms. See [third-party notices](public/THIRD-PARTY-NOTICES.txt), [site credits](docs/site.md#artwork-and-credits) and [narration credits](docs/audio.md).
 
