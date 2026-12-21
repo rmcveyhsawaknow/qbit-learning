@@ -1,6 +1,10 @@
 # From Qubit to Part
 
-A 960-second interactive film about the sign that a measurement misses and the thickness of a printed sensor arm. The WebGL renderer, circuit simulation, optimization and beam analysis all run locally in the browser.
+[**Start learning for free**](https://rmcveyhsawaknow.github.io/qbit-learning/) · [Open the photon lab](https://rmcveyhsawaknow.github.io/qbit-learning/learn/#t=730&view=lab) · [Download the offline lesson](https://rmcveyhsawaknow.github.io/qbit-learning/from-qubit-to-part.html)
+
+How can two experiments look like coin tosses and then give opposite answers after the same final move? Start with a switch, learn how quantum interference works and use the idea to design a 3D-printed sensor arm.
+
+Press **Start learning**, then **Play**. Watch the 16-minute film or stop at a chapter to predict an outcome and get feedback. In the photon lab you can assemble a virtual experiment, calibrate the instruments and run a job. Everything runs on your phone or computer. You need no account or quantum hardware.
 
 ## Single-file edition
 
@@ -10,19 +14,27 @@ To regenerate the HTML from source after installing dependencies, run `npm run s
 
 ## Run
 
-Use Node 24 and npm. From the project directory run the following.
+If you just want to learn, [open the lesson](https://rmcveyhsawaknow.github.io/qbit-learning/learn/). To work with the source on your computer, install [Node.js 24](https://nodejs.org/en/download) with npm. [Download the ZIP](https://github.com/rmcveyhsawaknow/qbit-learning/archive/refs/heads/main.zip), unzip it and open a terminal in the folder that contains `package.json`.
+
+Run these lines one at a time. The first downloads the tools. The second starts a local web server.
 
 ```sh
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Visit `http://127.0.0.1:5173/`. Press Play once. The app uses local assets and works without an internet connection after installation with the local web server running. The default **Calm voice** is a bundled synthetic recording. Choose Device voice or Captions only beside the speaker. Replay a beat with R to compare voices. Captions cover the recording at 4×, a missing or slow device voice, and device speech above 1.5×. See [audio production and Safari checks](docs/audio.md). Browser speech and fullscreen support vary. WebGL2 loss switches the diagrams to SVG and text until restoration.
+Visit [http://127.0.0.1:5173/](http://127.0.0.1:5173/) and press Play. Leave the terminal open while learning. Press **Ctrl+C** in the terminal when you want to stop.
+
+The app uses local assets and works without an internet connection after installation with the local web server running. The default **Calm voice** is a bundled synthetic recording. Choose Device voice or Captions only beside the speaker. Replay a beat with R to compare voices. Captions cover the recording at 4×, a missing or slow device voice, and device speech above 1.5×. See [audio production and Safari checks](docs/audio.md). Browser speech and fullscreen support vary. WebGL2 loss switches the diagrams to SVG and text until restoration.
 
 - Space plays or pauses. Left and right seek ten seconds. Brackets change chapters. R repeats a beat. Press / for the transcript, ? for all shortcuts and Escape to close an inspector.
 - Story, Math and Code keep the same time. Code extracts marked regions from the actual TypeScript using Vite raw imports. Explore freezes a separate copy of the experiment. Drag the model to orbit. Return to film discards the copy and resumes. A local resume offer is independent of a deep link.
 - Try `/#t=320&concept=interference`, then `/#t=730&concept=interference`. In Index → Overlap choose Relative phase and Measurement. They meet at 05:20–05:45 and 12:10–12:35. Each interval includes its start and excludes its end.
 - At 15:10 open Explore. Choose a point in the sweep, pin a baseline, change a dimension or force, enter your own measurement and export JSON. A blank entry means unmeasured. Relative measurement difference is (measured − predicted) / predicted when the prediction is nonzero.
+
+## Holiday page
+
+The [public welcome page](https://rmcveyhsawaknow.github.io/qbit-learning/) includes the walkthrough, practical examples, source instructions and a one-file download. See [GitHub Pages instructions](docs/site.md) to build, check or update the site.
 
 ## Check and build
 

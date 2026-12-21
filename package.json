@@ -11,6 +11,8 @@
     "e2e": "playwright test",
     "transcript": "node scripts/transcript.mjs",
     "format": "prettier --write src tests browser scripts *.ts",
+    "site:build": "npm run check && npm run standalone && node scripts/site.mjs",
+    "site:test": "node browser/site.mjs",
     "standalone": "node scripts/standalone.mjs",
     "offline-test": "npm run standalone && node browser/offline.mjs"
   },
