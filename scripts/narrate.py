@@ -9,8 +9,10 @@ from kokoro_onnx import Kokoro
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path(sys.argv[1]).resolve()
 RATE = 24000
-STYLE = "af_heart"
-SPEED = 0.79
+MALE = "--male" in sys.argv[2:]
+STYLE = "am_michael" if MALE else "af_heart"
+SPEED = 0.87 if MALE else 0.79
+SUFFIX = "-male" if MALE else ""
 lines = (ROOT / "docs/english.vtt").read_text().strip().split("\n\n")[1:]
 
 
@@ -131,7 +133,7 @@ def run():
         a = fit(raw, end - start)
         offset = int((start + 0.045) * RATE)
         track[offset : offset + len(a)] = a
-        save(CACHE / f"{name}.wav", a)
+        save(CACHE / f"{name}{SUFFIX}.wav", a)
         print(
             j + 1,
             name,
@@ -142,7 +144,7 @@ def run():
             round(time.time() - before, 2),
             flush=True,
         )
-    target = ROOT / "src/assets/narration.mp3"
+    target = ROOT / f"src/assets/narration{SUFFIX}.mp3"
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         [

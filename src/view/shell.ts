@@ -1,3 +1,4 @@
+import { voiceMenu } from './voice-menu'
 import { chapters } from '../lesson/script'
 import { btn, icon, type Icon } from './common'
 const control = (id: string, name: string, k: Icon) => btn(id, name, icon(k))
@@ -45,8 +46,7 @@ export const shell = `
  </div>
  <div id="sound-status" role="status"></div>
  <div class="secondary">
- ${control('voice', 'Narration', 'Volume2')}<label class="voice-menu" title="Choose narration">
-<select id="voice-choice" aria-label="Choose narration"><option value="studio">Calm voice</option><option value="device">Device voice</option><option value="silent">Captions only</option></select></label>${control('cc', 'Captions', 'Captions')}
+ ${control('voice', 'Narration', 'Volume2')}${voiceMenu('voice-choice')}${control('cc', 'Captions', 'Captions')}
  <label class="speed"><span>1×</span><select aria-label="Playback speed">${[0.5, 0.75, 1, 1.25, 1.5, 2, 4].map((n) => `<option ${n === 1 ? 'selected' : ''} value="${n}">${n}×</option>`).join('')}</select></label>
  ${control('help', 'Keyboard shortcuts', 'Keyboard')}${control('full', 'Fullscreen', 'Maximize')}
  </div></div>

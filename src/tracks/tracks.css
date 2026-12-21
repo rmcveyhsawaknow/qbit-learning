@@ -99,6 +99,20 @@ button.brand:hover {
 .tr-head > span svg {
   color: var(--lav);
 }
+.tr-head .voice-menu {
+  margin: 0 8px 0 auto;
+}
+.tr-head .voice-menu select {
+  margin-left: 0;
+}
+@media (max-width: 370px) {
+  .tr-head > span svg {
+    display: none;
+  }
+  .tr-head {
+    font-size: 13px;
+  }
+}
 .tr-head button {
   padding: 0 9px;
 }

@@ -1,3 +1,4 @@
+import { voiceMenu } from '../view/voice-menu'
 import { complete, stations, installed } from './bench'
 import { calibrate, runJob, defaultJob, type Job } from './job'
 import { contents, type BenchState } from './view'
@@ -25,7 +26,7 @@ export class Workshop {
     d.id = 'workshop'
     d.setAttribute('aria-labelledby', 'lab-title')
     d.innerHTML = `<div class="lab-head"><div><small>Capstone · one-qubit simulation</small><h2 id="lab-title">Photon lab</h2></div>
-  <div><button data-action="reset" aria-label="Reset bench">${icon('RotateCcw')} Reset</button><button data-action="close" aria-label="Close lab">${icon('X')}</button></div></div>
+  <div>${voiceMenu('lab-voice')}<button data-action="reset" aria-label="Reset bench">${icon('RotateCcw')} Reset</button><button data-action="close" aria-label="Close lab">${icon('X')}</button></div></div>
   <div id="lab-body"></div><div role="status" class="lab-feedback"></div>`
     document.body.append(d)
     this.body = d.querySelector('#lab-body')!
@@ -35,6 +36,7 @@ export class Workshop {
     })
     d.addEventListener('change', (e) => {
       const el = e.target as HTMLSelectElement
+      if (el.hasAttribute('data-narration')) return
       const key = el.id.slice(4)
       if (key === 'trim') {
         this.state.trim = +el.value

@@ -1,6 +1,5 @@
-import audio from '../assets/tracks.mp3?url'
 import { Clock, time } from '../lesson/clock'
-import { Soundtrack } from '../lesson/sound'
+import type { Soundtrack } from '../lesson/sound'
 import { defaultJob, type Job } from '../lab/job'
 import { snapshot } from '../lesson/state'
 import { icon } from '../view/common'
@@ -86,7 +85,6 @@ function playerView(id: Course, lines: Line[]) {
 
 export class Tracks {
   readonly dialog = document.createElement('dialog')
-  private sound?: Soundtrack
   private last?: Course
   private done = new Set<Course>()
   private clock = new Clock()
@@ -103,7 +101,7 @@ export class Tracks {
   constructor(
     private stage: Stage,
     private canvas: HTMLCanvasElement,
-    private filmVoice: Soundtrack,
+    private sound: Soundtrack,
     private leave: (at?: number, job?: Job) => void,
   ) {
     this.home = canvas.parentElement!
@@ -136,7 +134,7 @@ export class Tracks {
         this.paint(true)
       } else if (target.id === 'tr-speed') {
         this.clock.setRate(+target.value)
-        this.sound?.reset()
+        this.sound.reset()
         this.paint(true)
       }
     })
@@ -152,6 +150,9 @@ export class Tracks {
       if (e.key === ' ' && !(e.target as HTMLElement).closest('button')) {
         e.preventDefault()
         this.action('play')
+      } else if (e.key.toLowerCase() === 'm') {
+        e.preventDefault()
+        this.action('mute')
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
         this.seek(this.clock.t + (e.key === 'ArrowRight' ? 5 : -5))
@@ -168,9 +169,8 @@ export class Tracks {
         this.start()
       }
     })
-    window.addEventListener('pagehide', (e) => {
+    window.addEventListener('pagehide', () => {
       if (this.id) this.stop()
-      if (!e.persisted) this.sound?.dispose()
     })
   }
   private el<T extends HTMLElement = HTMLElement>(selector: string): T {
@@ -187,8 +187,7 @@ export class Tracks {
       this.pose = [this.stage.yaw, this.stage.pitch, this.stage.scale]
       this.stage.reset()
       this.dialog.showModal()
-      this.sound ??= new Soundtrack(() => this.paint(true), audio, 'track-audio')
-      this.sound.choose(this.filmVoice.selected)
+      this.sound.use('lessons')
     }
     const path = params?.get('track') as Page,
       id = params?.get('lesson') ?? null
@@ -214,11 +213,12 @@ export class Tracks {
     this.dialog.replaceChildren()
     ;[this.stage.yaw, this.stage.pitch, this.stage.scale] = this.pose
     if (restoreLocation) this.link(this.before)
-    if (this.sound) this.filmVoice.choose(this.sound.selected)
+    this.sound.use('film')
     this.leave(at, job)
   }
   private show(html: string) {
     this.dialog.innerHTML = html
+    this.el<HTMLSelectElement>('#tr-voice').value = this.sound.selected
     this.dialog.scrollTop = 0
     const title = this.el('h2')
     title.tabIndex = -1
@@ -243,33 +243,33 @@ export class Tracks {
     this.clock = new Clock(this.lines.at(-1)!.end)
     this.show(playerView(id, this.lines))
     this.el('.tr-model').append(this.canvas)
-    this.sound!.reset()
+    this.sound.reset()
     if (play) this.start()
     else this.paint(true)
   }
   private stop() {
     this.clock.pause()
-    this.sound?.cancel()
+    this.sound.cancel()
     cancelAnimationFrame(this.raf)
   }
   private seek(t: number) {
     this.input = null
     this.clock.seek(t)
     if (this.clock.t === this.clock.end) this.stop()
-    this.sound?.reset()
+    this.sound.reset()
     this.paint(true)
   }
   private start() {
     this.input = null
     this.clock.play()
-    this.sound!.reset()
+    this.sound.reset()
     this.paint(true)
     cancelAnimationFrame(this.raf)
     this.raf = requestAnimationFrame(this.loop)
   }
   private loop = () => {
-    this.clock.tick()
-    if (!this.clock.playing) this.sound!.cancel()
+    this.sound.advance(this.clock)
+    if (!this.clock.playing) this.sound.cancel()
     this.paint(!this.clock.playing)
     if (this.clock.playing) this.raf = requestAnimationFrame(this.loop)
   }
@@ -305,7 +305,7 @@ export class Tracks {
       }
       this.close(lesson.at, job)
     } else if (key === 'mute') {
-      this.sound!.enabled = !this.sound!.enabled
+      this.sound.enabled = !this.sound.enabled
       this.paint(true)
     } else if (['previous', 'next'].includes(key) || key.startsWith('cue-')) {
       const k = key.startsWith('cue-') ? Number(key.slice(4)) : this.index() + (key === 'next' ? 1 : -1)
@@ -325,15 +325,18 @@ export class Tracks {
     }
   }
   paint(force = false) {
-    if (!this.id || !this.sound || !this.dialog.open) return
+    if (!this.id || !this.dialog.open) return
     const t = this.clock.t,
       i = this.index(),
       cue = this.lines[i]
     const topic = subject(this.id)
     if (this.clock.playing) this.sound.tick(t, this.clock.rate, { ...cue, at: cue.start })
-    const key = i + '/' + Math.floor(t * 12)
+    const status = this.sound.status(this.clock.rate)
+    const key = i + '/' + Math.floor(t * 12) + status
     if (!force && key === this.lastKey) return
     this.lastKey = key
+    const message = this.el('.tr-status')
+    if (message.textContent !== status) message.textContent = status
     const f = reduced.matches ? 1 : (t - cue.start) / cue.length
     const result = demonstrate(this.id, cue.step, f, this.input)
     const model = this.el('.tr-model')
@@ -374,9 +377,9 @@ export class Tracks {
     const play = this.el('[data-tr=play]')
     play.setAttribute('aria-label', (play.title = label + ' lesson'))
     play.innerHTML = icon(label === 'Replay' ? 'RotateCcw' : label)
+    this.el<HTMLSelectElement>('#tr-voice').value = this.sound.selected
     const mute = this.el('[data-tr=mute]')
     mute.innerHTML = icon(this.sound.enabled ? 'Volume2' : 'VolumeX')
     mute.setAttribute('aria-pressed', String(this.sound.enabled))
-    this.el('.tr-status').textContent = this.sound.status(this.clock.rate)
   }
 }

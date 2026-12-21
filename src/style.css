@@ -1481,7 +1481,7 @@ summary {
 }
 
 .voice-menu select {
-  max-width: 124px;
+  max-width: 130px;
   height: 38px;
   padding: 0 4px;
   margin-left: -7px;
@@ -1515,7 +1515,7 @@ summary {
     padding: 0;
   }
   .voice-menu select {
-    width: 28vw;
+    width: 111px;
     margin-left: 0;
   }
   #sound-status {
@@ -1772,13 +1772,15 @@ summary {
     font-size: 10px;
     gap: 2px;
     margin: 0;
+    white-space: nowrap;
   }
+  .primary,
   .secondary {
     gap: 0;
   }
   .voice-menu select {
     font-size: 11px;
-    width: 87px;
+    width: 98px;
     padding-inline: 2px;
   }
   .transport button:not(.play),
