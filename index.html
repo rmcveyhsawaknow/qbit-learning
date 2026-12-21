@@ -20,22 +20,26 @@
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" href="assets/type/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/globe.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
-  <script type="module" src="usage.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="site.js?v=2" defer></script>
+  <script type="module" src="usage.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#intro">Skip to the lesson</a>
 <header><div class="wrap bar">
   <a class="brand" href="#top"><img alt="" src="assets/icon.svg" width="43" height="43">Qubit Learning</a>
   <nav aria-label="Page">
+    <div class="site-links" id="site-links">
     <a href="#inside">Fundamentals</a>
     <a href="#industries">Industries</a>
     <a href="#quick-start">Quick start</a>
-    <a href="#community">Stats &amp; feedback</a>
+    <a href="#help">Help</a>
+    <a href="#feedback">Q&amp;A</a>
+    <a href="#usage">Stats</a>
+    </div>
     <a href="https://github.com/rmcveyhsawaknow/qbit-learning" class="github"><img src="assets/github.svg" alt="" width="19" height="19">GitHub <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
   </nav>
-  <button type="button" class="menu" aria-label="Open navigation" aria-expanded="false" hidden><svg aria-hidden="true"><use href="assets/icons.svg#Menu"/></svg></button>
+  <button type="button" class="menu" aria-label="Open navigation" aria-controls="site-links" aria-expanded="false" hidden><svg aria-hidden="true"><use href="assets/icons.svg#Menu"/></svg></button>
 </div></header>
 <main>
   <section class="hero" id="intro" aria-labelledby="title">
@@ -48,6 +52,14 @@
         <div class="actions">
           <a class="pill red" href="learn/#track=foundation&amp;lesson=basics"><svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4.2a1.7 1.7 0 0 1 2.58-1.44l13 7.8a1.7 1.7 0 0 1 0 2.88l-13 7.8A1.7 1.7 0 0 1 5 19.8Z"/></svg><span><span class="prefix">Start </span>fundamentals</span></a>
           <a class="pill ghost" href="#industries"><svg aria-hidden="true"><use href="assets/icons.svg#Globe"/></svg><span><span class="prefix">Find </span>my industry</span></a>
+        </div>
+        <div class="hero-resources">
+          <a href="#help">Help</a><a href="#feedback">Q&amp;A</a><a href="#usage">Public stats</a>
+        </div>
+        <div id="quick-count" hidden>
+          <span class="count-on">Visits count automatically. Count API receives your IP address and browser headers. <button type="button" data-opt-out>Opt out</button></span>
+          <span role="status" data-reason></span>
+          <a href="#usage">Privacy &amp; settings</a>
         </div>
       </div>
     </div>
@@ -591,34 +603,57 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort</code></pre><button typ
     </div>
   </section>
   <section id="community" aria-label="Usage and feedback">
+    <section class="wrap welcome-help" id="help" aria-labelledby="help-title">
+      <div><div class="label">Help</div><h2 id="help-title">A quick guide</h2>
+      <p>Ready to try it? <a href="learn/">Open the film</a> or <a href="#feedback">ask a question</a>.</p></div>
+      <div class="help-answers"><details>
+  <summary>Where should I start?</summary>
+  <p>Choose <strong>Learning tracks → Foundation</strong> for a short introduction. In the film, press Play for the full story. Use Guide to check your understanding one chapter at a time.</p>
+</details>
+<details>
+  <summary>How do I try my own example?</summary>
+  <p>Choose an industry or use case in Learning tracks. Move the slider to pause and compare results. In the film, select Explore to change an input, then Return to film to resume the guided example.</p>
+</details>
+<details>
+  <summary>How can I change the voice or read along?</summary>
+  <p>Choose Calm female, Calm male, System voice or Captions only beside the speaker or in Learning tracks. If audio stops after locking your phone, pause and tap Play again.</p>
+</details>
+<details>
+  <summary>Can I use the lesson offline?</summary>
+  <p>Save the offline lesson from Quick start on the welcome page. Open the downloaded HTML file in a browser to use the film, examples and photon lab. Public statistics and GitHub questions need a connection.</p>
+</details>
+</div>
+    </section>
     <div class="wrap community">
       <section id="usage" aria-labelledby="usage-title">
-        <div class="label">Public statistics</div>
-        <h2 id="usage-title">How often is it used?</h2>
-        <p>Anyone can see these totals. They include visits from people who choose to be counted. Repeat visits count again.</p>
-        <dl class="totals">
-          <div><dt>Welcome views</dt><dd data-count="welcome">0</dd></div>
-          <div><dt>Lesson views</dt><dd data-count="lesson">0</dd></div>
-          <div><dt>Download clicks</dt><dd data-count="download">0</dd></div>
-        </dl>
-        <button class="pill ghost" type="button" id="read-counts" hidden>View public totals <svg aria-hidden="true"><use href="assets/icons.svg#ArrowDown"/></svg></button>
-        <p class="note" id="read-status" role="status">Release snapshot from 2026-12-21 17:17 UTC.</p>
-        <label class="consent" hidden><input type="checkbox" id="count-me" aria-describedby="privacy">Include my activity on this browser</label>
-        <p class="note" id="save-status" role="status"></p>
-        <p class="note" id="privacy">Requesting live totals or enabling counting contacts <a href="https://countapi.mileshilliard.com/" rel="noreferrer">Count API</a>, which receives your IP address and standard browser headers. We send only a counter name, with no answers, search terms or visitor ID.</p>
-        <details class="method">
-          <summary>How counting works</summary>
-          <p>Counting is off by default. Turning it on counts this page once and saves your choice here. Turn it off to stop future counts. The public site counts page loads and clicks on the offline download. Changing a chapter or using the downloaded lesson adds nothing.</p>
-          <p>These totals cannot tell us how many people learned, completed a lesson or finished a download. The counters are public and can be edited by others. Treat them as estimates.</p>
-          <p>Read the raw numbers for <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.welcome" rel="noreferrer">welcome views</a>, <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.lesson" rel="noreferrer">lesson views</a> and <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.download" rel="noreferrer">download clicks</a>. A counter appears after its first contribution.</p>
-        </details>
-      </section>
+  <div class="label">Public statistics</div>
+  <h2 id="usage-title">How often is it used?</h2>
+  <p>The public site counts page loads and offline download clicks automatically. Repeat visits count again. Refreshing these numbers adds nothing.</p>
+  <label class="consent" hidden><input type="checkbox" id="count-me" aria-describedby="privacy">Include my activity on this browser</label>
+  <p class="note" id="save-status" role="status"></p>
+  <dl class="totals">
+    <div><dt>Welcome views</dt><dd data-count="welcome">0</dd></div>
+    <div><dt>Lesson views</dt><dd data-count="lesson">0</dd></div>
+    <div><dt>Download clicks</dt><dd data-count="download">0</dd></div>
+  </dl>
+  <button class="pill ghost" type="button" id="read-counts" hidden>View live totals</button>
+  <p class="note" id="read-status" role="status">Release snapshot from 2026-12-21 17:57 UTC.</p>
+  <p class="note" id="privacy"><strong>Privacy.</strong> Counting and live refreshes contact <a href="https://countapi.mileshilliard.com/" rel="noreferrer">Count API</a>, which receives your IP address and browser headers. We send only a counter name, with no answers, search terms or visitor ID.</p>
+  <details class="method">
+    <summary>How counting works</summary>
+    <p>Uncheck “Include my activity” to opt out of future counts on this browser across the welcome page and lessons. Earlier counts remain. We respect Global Privacy Control and Do Not Track by default. Clearing site data resets your choice.</p>
+    <p>Each page load counts once. Changing chapters, switching tracks in an open lesson or using the offline edition adds nothing. Each click to download the offline lesson counts once.</p>
+    <p>These totals cannot tell us how many people learned, completed a lesson or finished a download. The counters are public and can be edited by others. Treat them as estimates.</p>
+    <p>Read the raw numbers for <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.welcome" rel="noreferrer">welcome views</a>, <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.lesson" rel="noreferrer">lesson views</a> and <a href="https://countapi.mileshilliard.com/api/v1/get/rmcveyhsawaknow.qbit-learning.download" rel="noreferrer">download clicks</a>. A counter appears after its first contribution.</p>
+  </details>
+</section>
+
       <section id="feedback" aria-labelledby="feedback-title">
-        <div class="label">Feedback &amp; questions</div>
+        <div class="label">Q&amp;A and feedback</div>
         <h2 id="feedback-title">What made you curious?</h2>
         <p>Ask about a result, suggest an example or tell us where you got stuck. No coding experience required.</p>
         <ol>
-          <li><strong>Find the moment.</strong> Note the lesson, timestamp or link. Check <a href="https://github.com/rmcveyhsawaknow/qbit-learning/issues">existing issues</a> for an answer.</li>
+          <li><strong>Find the moment.</strong> Note the lesson, timestamp or link. Check <a href="https://github.com/rmcveyhsawaknow/qbit-learning/issues?q=is%3Aissue">existing questions and answers</a> for an answer.</li>
           <li><strong>Open the form.</strong> Sign in to GitHub and choose a topic. Describe your question or what you expected to happen.</li>
           <li><strong>Review and submit.</strong> Issues are public. Remove personal details and private work data, including anything visible in screenshots.</li>
         </ol>
@@ -639,7 +674,8 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort</code></pre><button typ
   <a class="brand" href="#top"><img src="assets/icon.svg" width="35" height="35" alt="">Qubit Learning</a>
   <a href="https://github.com/rmcveyhsawaknow/qbit-learning">Source on GitHub <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUpRight"/></svg></a>
   <a href="#usage">Public stats</a>
-  <a href="#feedback">Feedback</a>
+  <a href="#help">Help</a>
+  <a href="#feedback">Q&amp;A</a>
   <a href="LICENSE.txt">MIT license</a>
   <a href="#top">Back to top <svg aria-hidden="true"><use href="assets/icons.svg#ArrowUp"/></svg></a>
 </div></footer>

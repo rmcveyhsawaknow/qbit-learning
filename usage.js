@@ -1,92 +1,153 @@
-import { counter } from './counters.js'
+import { counter } from './counters.js?v=2'
 
-// This file is loaded by the two Pages documents only. Switching tracks is not a new visit.
-;(() => {
-  const home = document.getElementById('usage')
-  const live =
-    location.origin === 'https://rmcveyhsawaknow.github.io' &&
-    (home ? /^\/qbit-learning\/(index\.html)?$/ : /^\/qbit-learning\/learn\/(index\.html)?$/).test(
-      location.pathname,
-    )
-  const storage = 'qbit-learning.usage.v1'
-  const enabled = () => {
+// Both Pages documents use one widget and one browser-wide choice. A cached
+// older lesson may not have the widget yet.
+const stats = document.getElementById('usage')
+if (stats) init()
+
+function init() {
+  const lesson = !!document.getElementById('app')
+  const page = lesson ? 'lesson' : 'welcome'
+  const path = lesson ? /^\/qbit-learning\/learn\/(index\.html)?$/ : /^\/qbit-learning\/(index\.html)?$/
+  const live = location.origin === 'https://rmcveyhsawaknow.github.io' && path.test(location.pathname)
+  const preference = 'qbit-learning.usage.v1'
+  const include = stats.querySelector('#count-me')
+  const save = stats.querySelector('#save-status')
+  const load = stats.querySelector('#read-counts')
+  const status = stats.querySelector('#read-status')
+  const quick = document.getElementById('quick-count')
+  const totals = [...stats.querySelectorAll('[data-count]')]
+  let attempted = false
+  let outcome = ''
+  let localOptOut = false
+
+  function preferenceState() {
+    if (localOptOut) return 'Counting is off for this page. This browser could not save the opt-out.'
     try {
-      return live && localStorage.getItem(storage) === 'on'
+      const saved = localStorage.getItem(preference)
+      if (saved === 'off') return 'Counting is off for this browser on both the welcome page and lessons.'
+      if (saved !== 'on' && (navigator.globalPrivacyControl || navigator.doNotTrack === '1'))
+        return 'Counting is off because of your browser’s privacy settings.'
+      return ''
     } catch {
-      return false
+      return 'Counting is off. Browser storage is unavailable.'
     }
   }
 
-  const contributed = new Set()
+  const enabled = () => live && !preferenceState()
+  function sync() {
+    const reason = preferenceState()
+    include.checked = !reason
+    document.documentElement.dataset.counting = reason ? 'off' : 'on'
+    if (quick) {
+      quick.hidden = false
+      quick.querySelector('[data-reason]').textContent = reason
+    }
+    save.textContent = reason || outcome || 'Clear the checkbox to opt out of future counts.'
+  }
+
+  // Navigation can start immediately after a click. Send each write once
+  // with keepalive. A lost response may already have incremented the counter.
+  const pending = new Map()
+  const versions = new Map()
   function count(name) {
-    if (!enabled() || (name !== 'download' && contributed.has(name))) return
-    contributed.add(name)
-    // No retries for writes. An interrupted response may have already incremented the total.
-    counter(name, 'hit')
+    if (!enabled() || (name !== 'download' && attempted)) return
+    if (name !== 'download') attempted = true
+    const el = totals.find((item) => item.dataset.count === name)
+    save.textContent = 'Waiting for count confirmation…'
+    const version = (versions.get(name) ?? 0) + 1
+    versions.set(name, version)
+    const write = counter(name, 'hit')
       .then((value) => {
-        if (home)
-          home.querySelector('[data-count="' + name + '"]').textContent = value.toLocaleString('en-US')
+        // Repeated download clicks can finish out of order.
+        if (version === versions.get(name) || value > Number(el.textContent.replaceAll(',', '')))
+          el.textContent = value.toLocaleString('en-US')
+        outcome =
+          name === 'download'
+            ? 'Download click counted.'
+            : 'This ' + (lesson ? 'lesson' : 'welcome page') + ' view was counted.'
       })
       .catch(() => {
-        if (home)
-          document.getElementById('save-status').textContent =
-            'Could not confirm this count. Your lesson still works.'
+        outcome =
+          'Could not confirm this count. Refresh totals to check the service. Your lesson still works.'
       })
+      .finally(() => {
+        if (pending.get(name) === write) pending.delete(name)
+        if (enabled()) save.textContent = outcome
+      })
+    pending.set(name, write)
   }
 
-  if (!home) {
-    count('lesson')
-    return
-  }
-
-  const load = document.getElementById('read-counts')
-  const status = document.getElementById('read-status')
-  const save = document.getElementById('save-status')
-  const consent = document.getElementById('count-me')
-  const totals = [...home.querySelectorAll('[data-count]')]
-  const snapshot = status.textContent
-  if (snapshot) load.textContent = 'Refresh totals'
-  load.hidden = false
-  load.addEventListener('click', async () => {
+  async function refresh(manual = false) {
+    if (load.disabled || (!manual && !enabled())) return
     load.disabled = true
-    status.textContent = 'Checking the three public counters…'
-    const results = await Promise.allSettled(totals.map((el) => counter(el.dataset.count, 'get')))
-    results.forEach((result, i) => {
-      if (result.status === 'fulfilled') totals[i].textContent = result.value.toLocaleString('en-US')
-      else if (!snapshot) totals[i].textContent = '—'
-    })
-    status.textContent = results.every((r) => r.status === 'fulfilled')
+    status.textContent = 'Checking public totals…'
+    const results = await Promise.allSettled(
+      totals.map(async (el) => {
+        const { count: name } = el.dataset
+        // Never overwrite a more recent confirmation with an earlier read.
+        if (pending.has(name)) await pending.get(name)
+        if (!manual && !enabled()) return
+        const version = versions.get(name)
+        const value = await counter(name, 'get')
+        if (version === versions.get(name)) el.textContent = value.toLocaleString('en-US')
+      }),
+    )
+    status.textContent = results.every((result) => result.status === 'fulfilled')
       ? 'Totals checked at ' + new Date().toLocaleTimeString() + '.'
-      : snapshot
-        ? 'Some figures could not refresh. ' + snapshot
-        : 'A dash means the count is unavailable. Please try again later.'
+      : 'Some totals are unavailable. Previous figures are retained. A dash means no figure is available.'
     load.textContent = 'Refresh totals'
     load.disabled = false
-  })
+  }
 
+  function choose(on) {
+    try {
+      localStorage.setItem(preference, on ? 'on' : 'off')
+      localOptOut = false
+    } catch {
+      if (!on) localOptOut = true
+      sync()
+      if (on) save.textContent = 'Your browser could not save this preference. Counting is unchanged.'
+      return
+    }
+    sync()
+    if (on) {
+      count(page)
+      void refresh()
+    }
+  }
+
+  if (status.textContent) load.textContent = 'Refresh totals'
+  load.hidden = false
+  load.addEventListener('click', () => refresh(true))
   if (!live) {
     save.textContent = 'This preview does not contribute to public counts.'
     return
   }
-  consent.parentElement.hidden = false
-  consent.checked = enabled()
-  window.addEventListener('pageshow', () => {
-    consent.checked = enabled()
+
+  include.parentElement.hidden = false
+  include.addEventListener('change', () => choose(include.checked))
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-opt-out]')) choose(false)
   })
-  window.addEventListener('storage', () => {
-    consent.checked = enabled()
+  document.querySelector('.download')?.addEventListener('click', () => count('download'))
+  window.addEventListener('storage', (event) => {
+    if (event.key === preference || event.key === null) sync()
   })
-  consent.addEventListener('change', () => {
-    try {
-      if (consent.checked) localStorage.setItem(storage, 'on')
-      else localStorage.removeItem(storage)
-      save.textContent = consent.checked ? 'Counting enabled on this browser.' : 'Counting is off.'
-      if (consent.checked) count('welcome')
-    } catch {
-      consent.checked = enabled()
-      save.textContent = 'Your browser could not save this preference.'
-    }
+  // History restores the same document, not a new visit.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) sync()
   })
-  document.querySelector('.download').addEventListener('click', () => count('download'))
-  count('welcome')
-})()
+  sync()
+  const visit = () => count(page)
+  if (document.prerendering) document.addEventListener('prerenderingchange', visit, { once: true })
+  else visit()
+  // Fetch all three figures when someone actually looks at them. Readers
+  // who opt out can still explicitly refresh or read the release snapshot.
+  if (lesson) stats.addEventListener('show-totals', () => refresh())
+  else if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) void refresh()
+    }).observe(stats)
+  }
+}
