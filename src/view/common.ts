@@ -32,6 +32,10 @@ import {
   ChevronsRight,
   GraduationCap,
   Check,
+  CircleHelp,
+  MessagesSquare,
+  ChartColumn,
+  ArrowUpRight,
   FlaskConical,
 } from 'lucide'
 const icons = {
@@ -65,6 +69,10 @@ const icons = {
   ArrowRight,
   ChevronsRight,
   GraduationCap,
+  CircleHelp,
+  MessagesSquare,
+  ChartColumn,
+  ArrowUpRight,
   FlaskConical,
 }
 export type Icon = keyof typeof icons

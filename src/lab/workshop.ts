@@ -1,3 +1,4 @@
+import { privacyNotice, supportLinks } from '../view/support'
 import { voiceMenu } from '../view/voice-menu'
 import { complete, stations, installed } from './bench'
 import { calibrate, runJob, defaultJob, type Job } from './job'
@@ -27,7 +28,7 @@ export class Workshop {
     d.setAttribute('aria-labelledby', 'lab-title')
     d.innerHTML = `<div class="lab-head"><div><small>Capstone · one-qubit simulation</small><h2 id="lab-title">Photon lab</h2></div>
   <div>${voiceMenu('lab-voice')}<button data-action="reset" aria-label="Reset bench">${icon('RotateCcw')} Reset</button><button data-action="close" aria-label="Close lab">${icon('X')}</button></div></div>
-  <div id="lab-body"></div><div role="status" class="lab-feedback"></div>`
+  ${supportLinks}${privacyNotice}<div id="lab-body"></div><div role="status" class="lab-feedback"></div>`
     document.body.append(d)
     this.body = d.querySelector('#lab-body')!
     d.addEventListener('click', (e) => {

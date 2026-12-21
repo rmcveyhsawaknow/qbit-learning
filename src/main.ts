@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter/index.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import './style.css'
+import { createSupport, supportLinks } from './view/support'
 import { Clock, clamp, time } from './lesson/clock'
 import { atTime, chapters, chapterAt } from './lesson/script'
 import { concepts, findConcept } from './lesson/manifest'
@@ -66,7 +67,14 @@ const tracks = new Tracks(stage, canvas, voice, (at, job) => {
     else playFilm()
   } else paint(true)
 })
+const support = createSupport(() => {
+  if (tracks.dialog.open) return tracks.pauseForHelp()
+  if (workshop.dialog.open) return 'Photon lab'
+  if (clock.playing) pause()
+  return chapters[chapterAt(clock.t)].title + ' · ' + time(clock.t)
+})
 const help =
+  supportLinks +
   '<h3>Keyboard shortcuts</h3><dl>' +
   [
     ['Space', 'Play / pause'],
@@ -85,8 +93,7 @@ const help =
   ]
     .map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>')
     .join('') +
-  '</dl><p>Drag the model in Explore to orbit. Use Tab to move between controls. Focused inputs use their own keys.</p>' +
-  '<p><a href="https://rmcveyhsawaknow.github.io/qbit-learning/#feedback" target="_blank" rel="noopener noreferrer">Give feedback or ask a question</a> · <a href="https://rmcveyhsawaknow.github.io/qbit-learning/#usage" target="_blank" rel="noopener noreferrer">Public usage totals</a></p>'
+  '</dl><p>Drag the model in Explore to orbit. Use Tab to move between controls. Focused inputs use their own keys.</p>'
 function remember() {
   try {
     localStorage.setItem(resumeKey, String(clock.t))
@@ -829,7 +836,7 @@ document.addEventListener('change', (event) => {
   }
 })
 document.addEventListener('keydown', (e) => {
-  if (workshop.dialog.open || tracks.dialog.open) return
+  if (support.open || workshop.dialog.open || tracks.dialog.open) return
   const el = e.target as HTMLElement
   if (e.key === 'Escape') {
     panelMode('story')

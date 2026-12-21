@@ -28,6 +28,11 @@ try {
     reducedMotion: 'reduce',
   })
   const issues = []
+  // A smoke test can also target the live deployment. Avoid counting it.
+  if (process.env.SITE_URL) {
+    await page.addInitScript(() => localStorage.setItem('qbit-learning.usage.v1', 'off'))
+    await page.route('https://countapi.mileshilliard.com/**', (route) => route.abort())
+  }
   page.on('pageerror', (e) => issues.push(e.message))
   page.on('response', (r) => {
     if (r.status() >= 400) issues.push(r.status() + ' ' + r.url())
@@ -41,6 +46,7 @@ try {
     await page.evaluate(() => document.fonts.ready)
   }
   await open()
+  if (!process.env.SITE_URL) assert(await page.locator('#quick-count').isHidden())
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
   assert.equal(
     await page.locator('meta[property="og:image"]').getAttribute('content'),
