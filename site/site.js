@@ -7,7 +7,11 @@ function expand(on) {
   menu.querySelector('use').setAttribute('href', 'assets/icons.svg#' + (on ? 'X' : 'Menu'))
 }
 menu.hidden = false
-menu.addEventListener('click', () => expand(!header.classList.contains('expanded')))
+menu.addEventListener('click', (event) => {
+  const opening = !header.classList.contains('expanded')
+  expand(opening)
+  if (opening && !event.detail) header.querySelector('.site-links a').focus()
+})
 document.addEventListener('click', (e) => {
   if (!menu.contains(e.target)) expand(false)
 })

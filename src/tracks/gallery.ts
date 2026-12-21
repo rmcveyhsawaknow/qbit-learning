@@ -1,3 +1,4 @@
+import { privacyNotice, supportLinks } from '../view/support'
 import { voiceMenu } from '../view/voice-menu'
 import { icon, line } from '../view/common'
 import {
@@ -48,7 +49,7 @@ function artwork(page: Page) {
 export const button = (key: string, content: string, label = '', cls = '') =>
   `<button type="button" data-tr="${key}" class="${cls}" ${label ? 'aria-label="' + label + '" title="' + label + '"' : ''}>${content}</button>`
 export const head = (parent = 'close', title = 'Learning tracks') =>
-  `<div class="tr-head">${parent === 'close' ? '<span>' + icon('GraduationCap') + title + '</span>' : button(parent, icon('ChevronLeft') + title)}${voiceMenu('tr-voice')}${button('close', icon('X'), 'Close learning tracks')}</div>`
+  `<div class="tr-head">${parent === 'close' ? '<span>' + icon('GraduationCap') + title + '</span>' : button(parent, icon('ChevronLeft') + title)}${voiceMenu('tr-voice')}${button('close', icon('X'), 'Close learning tracks')}</div>${supportLinks}${privacyNotice}`
 export function collection(last?: Course) {
   const counts = [
     'Short lesson + full film',

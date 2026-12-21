@@ -1,3 +1,4 @@
+import { supportLinks } from './support'
 import { type Span, concepts, findConcept, lanes, intersect, search, active } from '../lesson/manifest'
 import { atTime, beats, chapters, chapterAt } from '../lesson/script'
 import { time } from '../lesson/clock'
@@ -73,6 +74,7 @@ export function indexer(t: number) {
       .map((v) => btn(v, v, v, 'aria-pressed="' + (v === tab) + '"'))
       .join('') +
     '</nav>' +
+    supportLinks +
     (tab === 'Chapters'
       ? '<div class="between">' +
         btn('restart', 'Restart film', icon('RotateCcw') + ' Restart') +

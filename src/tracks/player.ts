@@ -247,6 +247,14 @@ export class Tracks {
     if (play) this.start()
     else this.paint(true)
   }
+  pauseForHelp() {
+    if (!this.id) return 'Learning tracks · ' + this.el('h2').textContent
+    if (this.clock.playing) {
+      this.stop()
+      this.paint(true)
+    }
+    return this.el('#tr-title').textContent + ' · ' + time(this.clock.t)
+  }
   private stop() {
     this.clock.pause()
     this.sound.cancel()

@@ -22,7 +22,9 @@ To share a particular lesson, copy the address from the browser while it is open
 
 ## Usage and feedback
 
-[Public usage statistics](https://rmcveyhsawaknow.github.io/qbit-learning/#usage) show voluntary counts of welcome-page loads, lesson loads and clicks on the offline download. No account or participation is required to read them. Counting is off by default. [How it works](docs/site.md#public-statistics) explains the external counter, limitations and privacy choices.
+Find **[Help](https://rmcveyhsawaknow.github.io/qbit-learning/#help)**, **Q&A** and **Stats** on the welcome page and its menu, below the film, in the Index, in learning tracks and in the photon lab. Opening these resources pauses playback. The in-app Q&A link fills in the lesson and timestamp or lab name for your issue.
+
+[Public usage statistics](https://rmcveyhsawaknow.github.io/qbit-learning/#usage) count welcome page loads, lesson loads and clicks on the offline download automatically. Count API receives your IP address and browser headers. Choose **Opt out** on the page or in the app to stop future counting across both on this browser. You can still read the totals. Local and offline copies never contribute. [How it works](docs/site.md#public-statistics) covers privacy settings and limitations.
 
 Have a question, suggestion or correction? Follow the [quick feedback guide](https://rmcveyhsawaknow.github.io/qbit-learning/#feedback), check [existing issues](https://github.com/rmcveyhsawaknow/qbit-learning/issues) and [open the feedback form](https://github.com/rmcveyhsawaknow/qbit-learning/issues/new?template=feedback.yml). A lesson name, timestamp and brief description help us follow along. GitHub issues are public. Remove private details before submitting.
 

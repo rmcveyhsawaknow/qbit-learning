@@ -6,6 +6,7 @@ export async function counter(name, action) {
     const key = 'rmcveyhsawaknow.qbit-learning.' + name
     const response = await fetch('https://countapi.mileshilliard.com/api/v1/' + action + '/' + key, {
       cache: 'no-store',
+      keepalive: action === 'hit',
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       redirect: 'error',
